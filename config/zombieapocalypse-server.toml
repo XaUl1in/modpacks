@@ -1,0 +1,2384 @@
+
+[world_rules]
+	#Substitui apenas spawners de minecraft:zombie por Walkers e bloqueia o spawn natural da familia zombie quando a gamerule zaReplaceVanillaZombies estiver ativa.
+	replaceVanillaZombies = true
+	#Opcional: quando true, TODOS os spawners vanilla, inclusive os de outros mobs, passam a gerar Walkers. Pode ser ativado por /gamerule zaAllSpawnersWalkers true. Desligado por padrao.
+	allSpawnersWalkers = false
+	#Quando true, hostis vanilla comuns (exceto bosses protegidos) so aparecem via spawners, comandos, ovos ou eventos roteirizados; nao surgem naturalmente. Pode ser desativado via /gamerule zaVanillaHostilesSpawnerOnly false.
+	vanillaHostilesSpawnerOnly = true
+	#Master gate para o Game Rule ZA — Substituir Outros Hostis Vanilla. Quando false, o Game Rule não consegue suprimir Creepers, Skeletons, Spiders e outros grupos configurados abaixo.
+	replaceOtherVanillaHostiles = true
+	#Quando true, jogadores no Criativo ficam completamente ignorados pelos sistemas do apocalipse (IA, som, cheiro, ameaça, hordas e evidência estratégica). Quando false, Criativo participa como Survival/Adventure, ideal para testes.
+	creativeModeHarmless = false
+	#Multiplicador global do tamanho de grupos normais criados pelo Director.
+	#Range: 0.1 ~ 10.0
+	infectedSpawnMultiplier = 1.0
+	#Multiplica as chances de Runner, Screamer e Brute sem alterar seus limites locais.
+	#Range: 0.0 ~ 10.0
+	specialSpawnFrequencyMultiplier = 1.0
+	#Multiplica o tamanho final das hordas antes dos limites de população.
+	#Range: 0.1 ~ 10.0
+	hordeSizeMultiplier = 1.0
+	#Multiplica a frequência de hordas. 2.0 = aproximadamente duas vezes mais frequentes; 0.5 = metade.
+	#Range: 0.1 ~ 10.0
+	hordeFrequencyMultiplier = 1.0
+	#Multiplicador global da vida base de todos os infectados do mod.
+	#Range: 0.25 ~ 5.0
+	infectedHealthMultiplier = 1.0
+	#Multiplicador global do dano corpo a corpo base dos infectados.
+	#Range: 0.25 ~ 5.0
+	infectedDamageMultiplier = 1.0
+	#Multiplicador global da velocidade base dos infectados. Valores extremos podem tornar pathfinding instável.
+	#Range: 0.5 ~ 2.0
+	infectedSpeedMultiplier = 1.0
+	#Phase 60.46: permite posicionar seis estruturas pequenas auditadas apenas em chunks carregados, com verificacao de terreno, sem carregar chunks nem substituir construcoes. Ativado por padrao para novos arquivos de configuracao; valores de mundos existentes sao preservados.
+	smallStructureNaturalGeneration = true
+	#EXPERIMENTAL Phase 60.28: geracao pos-carregamento de 3 edificios grandes em fatias 16x16x16. Desativado por padrao. Apenas mundos de teste com backup; hospital excluido.
+	largeStructureNaturalGeneration = false
+
+[hostile_replacement]
+	#Suprime Skeleton, Stray e Wither Skeleton vanilla quando a substituição de outros hostis estiver ativa.
+	replaceSkeletonFamily = true
+	#Suprime Creepers vanilla quando a substituição de outros hostis estiver ativa.
+	replaceCreepers = true
+	#Suprime Spider e Cave Spider vanilla quando a substituição de outros hostis estiver ativa.
+	replaceSpiderFamily = true
+	#Suprime Witches vanilla quando a substituição de outros hostis estiver ativa.
+	replaceWitches = true
+	#Suprime Slime e Magma Cube vanilla quando a substituição de outros hostis estiver ativa.
+	replaceSlimeFamily = true
+	#Suprime Phantoms vanilla quando a substituição de outros hostis estiver ativa.
+	replacePhantoms = true
+	#Suprime Endermen vanilla quando a substituição de outros hostis estiver ativa. Eles são neutros até provocados, então desligue esta opção se quiser preservá-los.
+	replaceEndermen = false
+	#Suprime Pillager, Vindicator, Evoker, Vex, Ravager e Illusioner vanilla quando a substituição estiver ativa.
+	replaceIllagers = true
+	#Suprime Guardian e Elder Guardian vanilla quando a substituição estiver ativa. Fica desligado por padrão para preservar monumentos oceânicos.
+	replaceAquaticHostiles = false
+	#Suprime outros monstros vanilla explicitamente suportados, como Silverfish, Endermite, Blaze, Ghast, Hoglin, Zoglin, Piglin Brute e Shulker. Bosses nunca são afetados.
+	replaceOtherVanillaMonsters = true
+	#Quando true, a substituição de outros hostis vanilla só atua no Overworld. Recomendada para não esvaziar Nether/End em modpacks.
+	hostileReplacementOverworldOnly = true
+
+[progression]
+	#Primeiro dia do nível 2 (runners raros).
+	#Range: 1 ~ 10000
+	levelTwoStartDay = 4
+	#Primeiro dia do nível 3 (screamers e hordas médias).
+	#Range: 1 ~ 10000
+	levelThreeStartDay = 8
+	#Primeiro dia do nível 4 (pressão máxima normal).
+	#Range: 1 ~ 10000
+	levelFourStartDay = 15
+	#Multiplicador da progressão baseada no tempo do mundo.
+	#Range: 0.05 ~ 100.0
+	apocalypseProgressionSpeed = 1.0
+	#Após o nível 4, dias necessários para subir mais um nível até 10.
+	#Range: 1 ~ 1000
+	highLevelDaysPerStep = 5
+
+[director]
+	#Intervalo do diretor em ticks. Maior = menos CPU.
+	#Range: 20 ~ 1200
+	directorTickInterval = 100
+	#Máximo de infectados materializados por passagem do diretor.
+	#Range: 1 ~ 32
+	directorSpawnBudgetPerPass = 4
+	#Limite aproximado de infectados num raio local por jogador.
+	#Range: 1 ~ 256
+	maxInfectedPerPlayer = 28
+	#Teto absoluto de infectados customizados no servidor.
+	#Range: 1 ~ 2000
+	maxGlobalInfected = 160
+	#Menor grupo criado pelo diretor normal.
+	#Range: 1 ~ 64
+	spawnGroupMin = 2
+	#Maior grupo criado pelo diretor normal.
+	#Range: 1 ~ 128
+	spawnGroupMax = 6
+	#Distância horizontal mínima de spawn do jogador.
+	#Range: 24 ~ 256
+	spawnDistanceMin = 40
+	#Distância horizontal máxima de spawn do jogador.
+	#Range: 32 ~ 512
+	spawnDistanceMax = 80
+	#Luz de bloco máxima aceita pelo diretor.
+	#Range: 0 ~ 15
+	maxSpawnBlockLight = 7
+	#Compatibilidade com a quebra vanilla de portas. O sistema estrutural avançado funciona separadamente e por arquétipo.
+	zombieBlockBreaking = false
+	#Infectados podem danificar obstáculos locais entre eles e um alvo vivo. Cada arquétipo possui força e categorias de bloco próprias.
+	infectedObstacleBreakingEnabled = true
+	#Exige a gamerule mobGriefing para a destruição estrutural local dos infectados.
+	infectedObstacleBreakingRequiresMobGriefing = true
+	#Faz obstáculos destruídos pelos infectados soltarem drops. Desativado por padrão para evitar farming fácil.
+	infectedObstacleBreakingDropsBlocks = false
+	#Alcance máximo para um infectado trabalhar no primeiro obstáculo diretamente entre ele e um alvo vivo.
+	#Range: 1.5 ~ 5.0
+	infectedObstacleBreakReach = 3.0
+	#Intervalo da checagem estrutural local. O trabalho é acumulado proporcionalmente ao intervalo para manter o tempo de quebra estável.
+	#Range: 1 ~ 20
+	infectedObstacleBreakSampleTicks = 4
+	#Infectados comuns muito antigos e além desta distância podem ser removidos para controlar TPS.
+	#Range: 64 ~ 512
+	directorDespawnDistance = 160
+	#Idade mínima do infectado antes da limpeza por distância. Hordas e ex-jogadores são preservados.
+	#Range: 30 ~ 7200
+	directorDespawnAgeSeconds = 240
+	#Respiro mínimo após o diretor agendar um grupo normal contra o mesmo jogador.
+	#Range: 0 ~ 300
+	directorPlayerPressureCooldownSeconds = 22
+	#Tempo de graça ao entrar/renascer antes de o Director escolher o jogador para nova pressão normal.
+	#Range: 0 ~ 300
+	directorJoinGraceSeconds = 30
+	#Multiplicador de pressão para jogadores abaixo de 35% de vida. Menor que 1 dá chance de recuperação.
+	#Range: 0.05 ~ 1.0
+	directorLowHealthPressureMultiplier = 0.55
+	#Multiplicador da chance de pressão normal do Director quando o jogador está em uma caverna real (sem céu e bem abaixo da superfície). Menor que 1 torna cavernas mais tranquilas que a superfície.
+	#Range: 0.0 ~ 1.0
+	caveSpawnPressureMultiplier = 0.35
+
+[infected_ai]
+	#Tempo que um infectado lembra a última posição do alvo após perder contato.
+	#Range: 2 ~ 180
+	targetMemorySeconds = 18
+	#Tempo sem linha de visão antes de largar o alvo vivo e começar busca pela última posição conhecida.
+	#Range: 1 ~ 30
+	targetLoseSightSeconds = 4
+	#Raio ao redor da última posição realmente vista em que um sobrevivente recém-oculto ainda pode ser mantido em modo de caça. Evita que entrar por uma porta transforme perseguição ativa em simples alerta, sem dar rastreamento infinito através de paredes.
+	#Range: 4.0 ~ 32.0
+	pursuitReacquireRadius = 14.0
+	#Intervalo das checagens extras de linha de visão do mod. São escalonadas por entidade; maior reduz raycasts em hordas grandes.
+	#Range: 1 ~ 20
+	targetSenseIntervalTicks = 4
+	#Raio dos pontos de busca ao redor da última posição conhecida.
+	#Range: 2 ~ 32
+	searchRadius = 8
+	#Quantidade de pontos investigados antes de abandonar a busca.
+	#Range: 1 ~ 12
+	searchWaypoints = 4
+	#Intervalo base entre recálculos de rota durante a busca pela última posição conhecida.
+	#Range: 10 ~ 120
+	searchRepathTicks = 32
+	#Permite que um infectado alerte vizinhos quando adquire um alvo.
+	sharedAggroEnabled = true
+	#Raio do alerta compartilhado de agressividade.
+	#Range: 4.0 ~ 64.0
+	sharedAggroRadius = 18.0
+	#Cooldown do compartilhamento para impedir correntes infinitas de alerta.
+	#Range: 1 ~ 60
+	sharedAggroCooldownSeconds = 6
+	#Máximo de infectados avisados por aquisição de alvo.
+	#Range: 1 ~ 32
+	sharedAggroMaxRecipients = 6
+	#Tamanho do setor usado para agrupar broadcasts de aggro equivalentes em hordas grandes.
+	#Range: 4 ~ 64
+	sharedAggroSectorSize = 16
+	#Janela curta em que apenas um infectado por setor/mesmo alvo faz o scan de shared aggro. 0 desativa o agrupamento.
+	#Range: 0 ~ 40
+	sharedAggroSectorCooldownTicks = 8
+	#Permite aproximações laterais curtas dos Runners.
+	runnerFlankingEnabled = true
+	#Intervalo mínimo entre tentativas de flanco do Runner.
+	#Range: 1 ~ 60
+	runnerFlankCooldownSeconds = 5
+	#Deslocamento lateral usado pelo Runner ao flanquear.
+	#Range: 2.0 ~ 16.0
+	runnerFlankDistance = 5.5
+	#Distância que o Screamer tenta manter enquanto o grito está em cooldown. Quando pronto para gritar, ele fecha a distância até screamerScreamRange.
+	#Range: 5.0 ~ 24.0
+	screamerPreferredDistance = 11.0
+	#Distância máxima do jogador para o Screamer iniciar/disparar o grito.
+	#Range: 2.0 ~ 12.0
+	screamerScreamRange = 5.0
+	#Permite investidas diretas e curtas do Brute.
+	bruteRushEnabled = true
+	#Cooldown entre investidas do Brute.
+	#Range: 2 ~ 120
+	bruteRushCooldownSeconds = 10
+	#Espalha infectados em slots locais ao redor do alvo para reduzir empilhamento e criar cerco aparente.
+	combatSpacingEnabled = true
+	#Distância máxima em que o coordenador de combate aplica slots e separação.
+	#Range: 4.0 ~ 40.0
+	combatSpacingRange = 18.0
+	#Raio do primeiro anel de posições de combate ao redor do alvo.
+	#Range: 1.5 ~ 6.0
+	combatSlotBaseRadius = 2.45
+	#Espaço adicional entre anéis de combate quando muitos infectados cercam o mesmo alvo.
+	#Range: 0.5 ~ 4.0
+	combatSlotRingSpacing = 1.55
+	#Força leve de direcionamento para o slot reservado; não substitui o pathfinding vanilla.
+	#Range: 0.0 ~ 0.12
+	combatSlotSteeringStrength = 0.025
+	#Raio usado para afastar infectados que estão ocupando quase o mesmo espaço.
+	#Range: 0.5 ~ 4.0
+	combatSeparationRadius = 1.45
+	#Força do afastamento local anti-aglomeração.
+	#Range: 0.0 ~ 0.15
+	combatSeparationStrength = 0.032
+	#Intervalo escalonado para amostrar vizinhos durante combate; maior reduz CPU.
+	#Range: 2 ~ 20
+	combatSeparationSampleTicks = 5
+	#Tempo aproximado sem progresso antes de trocar de lane e pedir uma rota lateral.
+	#Range: 1 ~ 10
+	combatStuckSeconds = 2
+	#Por quanto tempo um Lurker valoriza o esconderijo após apenas ouvir um estímulo distante.
+	#Range: 0 ~ 20
+	lurkerHideCommitmentSeconds = 4
+	#Salience mínima para um Lurker adormecido entrar em alerta sem necessariamente levantar.
+	#Range: 0.0 ~ 2000.0
+	lurkerNoiseAlertSalience = 300.0
+	#Tempo em que o Lurker permanece atento a um som distante antes de relaxar novamente.
+	#Range: 1 ~ 60
+	lurkerAlertSeconds = 8
+	#Distância máxima para um som realmente forte acordar imediatamente um Lurker.
+	#Range: 2.0 ~ 24.0
+	lurkerNoiseImmediateWakeDistance = 7.0
+	#Janela em que o Armored continua avançando depois de receber um impacto protegido.
+	#Range: 0 ~ 15
+	armoredPressureSeconds = 3
+	#Empurrão lateral suave usado pelo Brute para não ficar preso atrás de infectados menores.
+	#Range: 0.0 ~ 0.8
+	bruteCrowdPushStrength = 0.16
+	#Intervalo base entre recálculos de rota ao investigar ruídos. Maior reduz custo de CPU.
+	#Range: 10 ~ 100
+	investigationRepathTicks = 30
+	#Intervalo base entre recálculos de rota de membros de horda. O valor é escalonado por entidade para evitar picos.
+	#Range: 12 ~ 120
+	hordeRepathTicks = 42
+	#Tentativas laterais/verticais quando o destino direto não gera caminho, ajudando em portas, corredores e escadas.
+	#Range: 0 ~ 5
+	pathFallbackAttempts = 2
+	#Orçamento por dimensão/tick para novos caminhos de investigação, busca e migração. Combate direto não usa este limite; 0 desativa o orçamento.
+	#Range: 0 ~ 96
+	customPathRequestsPerTick = 12
+	#Reduz a frequência de repath de infectados sem alvo direto quando estão longe de jogadores, preservando combate próximo.
+	pathLodEnabled = true
+	#A partir desta distância do jogador mais próximo, repaths de investigação/migração/busca usam o multiplicador distante.
+	#Range: 24 ~ 256
+	pathLodFarDistance = 56
+	#A partir desta distância, usa o multiplicador muito distante.
+	#Range: 32 ~ 384
+	pathLodVeryFarDistance = 96
+	#Multiplicador do intervalo de repath para infectados distantes sem alvo de combate.
+	#Range: 1 ~ 6
+	pathLodFarMultiplier = 2
+	#Multiplicador do intervalo de repath para infectados muito distantes sem alvo de combate.
+	#Range: 1 ~ 8
+	pathLodVeryFarMultiplier = 3
+	#Escalona verificações customizadas de IA por distância/população sem reduzir responsividade de combate próximo.
+	aiDistanceLodEnabled = true
+	#Multiplicador de cadência para verificações customizadas quando o infectado está distante.
+	#Range: 1 ~ 8
+	aiFarCheckMultiplier = 2
+	#Multiplicador de cadência para verificações customizadas quando está muito distante/fora de foco.
+	#Range: 1 ~ 12
+	aiVeryFarCheckMultiplier = 4
+	#Multiplica o intervalo de manutenção detalhada de hordas longe de jogadores.
+	#Range: 1 ~ 12
+	hordeOffscreenUpdateMultiplier = 4
+	#Raio para considerar uma horda relevante/visível e manter atualizações detalhadas.
+	#Range: 32 ~ 384
+	hordeOffscreenPlayerRadius = 112
+
+[infected_types]
+	enableRunners = true
+	#Chance base, multiplicada pela progressão.
+	#Range: 0.0 ~ 1.0
+	runnerSpawnChance = 0.11
+	enableScreamers = true
+	#Range: 0.0 ~ 1.0
+	screamerSpawnChance = 0.04
+	enableBrutes = true
+	#Range: 0.0 ~ 1.0
+	bruteSpawnChance = 0.02
+	#Range: 1 ~ 10000
+	bruteMinimumDay = 15
+	#Cooldown individual do grito.
+	#Range: 5 ~ 3600
+	screamerCooldownSeconds = 45
+	#Máximo por pedido; nunca cria outros screamers.
+	#Range: 0 ~ 32
+	screamerReinforcementLimit = 4
+	#Cooldown por jogador entre pedidos de reforço de Screamers, evitando correntes de gritos.
+	#Range: 0 ~ 600
+	screamerReinforcementGlobalCooldownSeconds = 28
+	#Dano acumulado necessário durante o wind-up para interromper o grito.
+	#Range: 0.0 ~ 100.0
+	screamerInterruptDamage = 6.0
+	#Multiplicador de dano recebido pelo Brute durante stagger após errar uma investida.
+	#Range: 1.0 ~ 4.0
+	bruteStaggerDamageMultiplier = 1.45
+	#Teto suave de Runners em ~72 blocos ao escolher novos spawns do Director.
+	#Range: 0 ~ 64
+	maxLocalRunners = 8
+	#Teto suave de Screamers em ~72 blocos para evitar cadeias injustas.
+	#Range: 0 ~ 16
+	maxLocalScreamers = 2
+	#Teto suave de Brutes em ~72 blocos ao escolher novos spawns.
+	#Range: 0 ~ 16
+	maxLocalBrutes = 2
+	#Ativa Lurkers adormecidos que acordam por proximidade, dano ou ruído forte.
+	enableLurkers = true
+	#Chance base do Lurker; o Director aumenta bastante este peso em áreas cobertas/interiores.
+	#Range: 0.0 ~ 1.0
+	lurkerSpawnChance = 0.05
+	#Primeiro dia em que Lurkers entram no pool.
+	#Range: 1 ~ 10000
+	lurkerMinimumDay = 3
+	#Distância em blocos em que um sobrevivente pode acordar um Lurker adormecido.
+	#Range: 2.0 ~ 24.0
+	lurkerWakeDistance = 6.0
+	#Salience mínima do sistema acústico para acordar Lurkers. ~650 ignora passos comuns e reage a tiros fortes.
+	#Range: 0.0 ~ 2000.0
+	lurkerNoiseWakeSalience = 650.0
+	#Teto suave de Lurkers em ~72 blocos.
+	#Range: 0 ~ 32
+	maxLocalLurkers = 4
+	#Ativa infectados com capacete/colete e proteção localizada.
+	enableArmoredInfected = true
+	#Chance base do Armored Infected dentro do pool do Director.
+	#Range: 0.0 ~ 1.0
+	armoredSpawnChance = 0.04
+	#Primeiro dia em que Armored Infected entra no pool.
+	#Range: 1 ~ 10000
+	armoredMinimumDay = 6
+	#Teto suave de Armored Infected em ~72 blocos.
+	#Range: 0 ~ 32
+	maxLocalArmored = 5
+	#Redução máxima de dano de projétil quando o impacto é estimado no capacete.
+	#Range: 0.0 ~ 0.9
+	armoredHeadProjectileReduction = 0.62
+	#Redução máxima de dano de projétil quando o impacto é estimado no colete.
+	#Range: 0.0 ~ 0.9
+	armoredTorsoProjectileReduction = 0.42
+	#Redução leve de golpes corpo a corpo enquanto a proteção ainda tem integridade.
+	#Range: 0.0 ~ 0.75
+	armoredMeleeReduction = 0.12
+	#Dano protegido acumulado aproximado necessário para destruir a proteção. Maior = armadura dura mais.
+	#Range: 1.0 ~ 1000.0
+	armoredIntegrityDamageCapacity = 85.0
+	#Teto agregado de variantes/especiais em spawns normais do Director. 0.62 garante que Walkers continuem sendo pelo menos ~38% da composição mesmo sob pressão extrema.
+	#Range: 0.05 ~ 0.95
+	maxSpecialSpawnFraction = 0.62
+	#Teto agregado de variantes/especiais em ondas de reconhecimento. Scouts podem ser mais especializados, mas ainda preservam uma parcela de Walkers.
+	#Range: 0.1 ~ 0.95
+	scoutWaveSpecialSpawnFraction = 0.78
+
+[hordes]
+	enableHordes = true
+	#Range: 1 ~ 256
+	hordeMinSize = 8
+	#Range: 1 ~ 512
+	hordeMaxSize = 20
+	#Intervalo mínimo entre janelas de horda.
+	#Range: 1 ~ 1440
+	hordeIntervalMinutes = 35
+	#Chance avaliada em cada janela.
+	#Range: 0.0 ~ 1.0
+	hordeChance = 0.55
+	#Range: 32 ~ 512
+	hordeSpawnDistance = 88
+	#Crescimento aditivo por dia depois do primeiro.
+	#Range: 0.0 ~ 20.0
+	hordeDailyGrowth = 0.35
+	#Intervalo entre atualizações do último ponto conhecido do jogador pela horda.
+	#Range: 2 ~ 120
+	hordeRetargetIntervalSeconds = 8
+	#Distância máxima do alvo anterior em que a horda pode atualizar o último ponto conhecido.
+	#Range: 32 ~ 512
+	hordeRetargetRange = 144
+	#Espalhamento dos membros ao redor do destino da horda para evitar empilhamento.
+	#Range: 0 ~ 24
+	hordeSpreadRadius = 8
+	#Distância do líder acima da qual um membro prioriza reagrupamento.
+	#Range: 8 ~ 64
+	hordeRegroupDistance = 24
+	#Exibe um aviso atmosférico discreto quando uma horda é agendada contra o jogador.
+	hordeWarningEnabled = true
+	#Multiplica o tamanho desejado de hordas iniciadas durante a noite.
+	#Range: 0.5 ~ 3.0
+	hordeNightSizeMultiplier = 1.18
+	#Bônus aditivo de chance para uma janela de horda que acontece à noite.
+	#Range: 0.0 ~ 1.0
+	hordeNightChanceBonus = 0.1
+
+[living_hordes]
+	#Keeps roaming hordes as lightweight persistent world records when they are far from players.
+	persistentHordesEnabled = true
+	#Maximum abstract roaming hordes stored per dimension.
+	#Range: 0 ~ 64
+	maxPersistentHordes = 12
+	#Minimum population of a newly seeded roaming horde.
+	#Range: 2 ~ 256
+	roamingHordeMinPopulation = 10
+	#Maximum population of a newly seeded roaming horde before progression modifiers.
+	#Range: 2 ~ 512
+	roamingHordeMaxPopulation = 28
+	#Interval for lightweight off-screen horde movement simulation.
+	#Range: 2 ~ 120
+	roamingHordeSimulationIntervalSeconds = 10
+	#Approximate off-screen migration speed in blocks per in-game minute.
+	#Range: 2.0 ~ 240.0
+	roamingHordeTravelBlocksPerMinute = 34.0
+	#Distance from a survivor at which an abstract horde can materialize into real infected.
+	#Range: 64 ~ 512
+	roamingHordeMaterializeDistance = 112
+	#Distance from every survivor at which a fully loaded roaming horde may collapse back into lightweight simulation. Keep this above materialization distance but below typical chunk-loading distance.
+	#Range: 64 ~ 384
+	roamingHordeReabstractDistance = 144
+	#Cooldown after a horde is virtualized before it may materialize again, preventing entity/abstract thrashing near the boundary.
+	#Range: 5 ~ 180
+	roamingHordeRematerializeCooldownSeconds = 30
+	#Abstract hordes closer than this may merge when moving in a similar area.
+	#Range: 16 ~ 512
+	roamingHordeMergeDistance = 96
+	#Enables population ecology for abstract hordes: splitting, regional recruitment and activity-driven migration.
+	hordeEcologyEnabled = true
+	#Allows a persistent horde to send a small scout contact before the main body enters materialization range.
+	hordeScoutContactEnabled = true
+	#Outer distance at which an approaching roaming horde may send scouts. Keep this above roamingHordeMaterializeDistance.
+	#Range: 80 ~ 640
+	hordeScoutDistance = 176
+	#Maximum infected in one advance scout contact. Scouts still consume persistent horde population.
+	#Range: 1 ~ 8
+	hordeScoutMaxSize = 3
+	#Cooldown between advance scout contacts from the same roaming horde.
+	#Range: 20 ~ 600
+	hordeScoutCooldownSeconds = 90
+	#Lets loaded horde members approach in lightweight core, scout, flank and support lanes instead of converging on one block.
+	hordeTacticalFormationEnabled = true
+	#Approximate lateral offset used by horde flank roles while approaching a contact area.
+	#Range: 6 ~ 32
+	hordeTacticalFlankRadius = 14
+	#Persists encounter history for named roaming hordes, including losses, survivor downs, retreats and learned caution.
+	hordeHistoryEnabled = true
+	#Lets persistent hordes turn real encounter history, cohesion and repeated congestion into different approach behavior. Does not add hidden player tracking or combat-stat buffs.
+	hordeAdaptiveTacticsEnabled = true
+	#Enables Phase 19 macro behavior polish for persistent hordes: day/night travel rhythm, noise-target commitment and conservative dispersal. Existing split/merge/rest/ecology remain independent.
+	hordeBehaviorExpansionEnabled = true
+	#Off-screen travel multiplier during broad daylight. This changes migration pace only; it does not alter infected combat stats.
+	#Range: 0.25 ~ 2.0
+	roamingHordeDayTravelMultiplier = 0.88
+	#Off-screen travel multiplier during the main night window. Dusk and dawn blend between day and night values.
+	#Range: 0.25 ~ 2.5
+	roamingHordeNightTravelMultiplier = 1.18
+	#How long a persistent horde remembers the priority of a recent noise before weaker noise may redirect it.
+	#Range: 0 ~ 300
+	hordeNoiseCommitSeconds = 35
+	#Noise priority considered strategically important for horde retargeting. Higher-priority noise can always replace weaker recent noise.
+	#Range: 1 ~ 10
+	hordeStrategicNoisePriority = 4
+	#Allows a small, highly wary horde that already retreated and then stayed quiet to dissolve back into the conserved regional population instead of persisting forever as a tiny named group.
+	hordeDispersalEnabled = true
+	#Maximum abstract population eligible for post-retreat dispersal.
+	#Range: 1 ~ 64
+	hordeDispersalMaxPopulation = 8
+	#Minimum persistent wariness required before a small post-retreat horde can disperse.
+	#Range: 0 ~ 100
+	hordeDispersalMinimumWariness = 60
+	#Minecraft minutes without survivor contact required before an eligible small horde disperses into the regional population.
+	#Range: 1 ~ 60
+	hordeDispersalQuietMinutes = 8
+	#How many repeated congestion observations near the same location are required before a horde treats it as a learned pressure point.
+	#Range: 2 ~ 20
+	hordePressurePointConfirmations = 4
+	#How long a confirmed pressure point remains tactically useful without fresh congestion evidence.
+	#Range: 2 ~ 120
+	hordePressurePointMemoryMinutes = 18
+	#Lets persistent horde identities remember coarse observed combat resistance (ranged/heavy fire/explosive/close) and alter tactics without stat buffs or weapon/inventory knowledge.
+	hordeCombatMemoryEnabled = true
+	#Seconds after confirmed survivor contact during which sustained firearm activity in the same area may become HEAVY_FIRE memory. Direct ranged/explosive hits are recorded immediately.
+	#Range: 20 ~ 900
+	hordeCombatMemoryContactWindowSeconds = 150
+	#Minecraft minutes between gradual combat-memory evidence decay steps.
+	#Range: 2 ~ 240
+	hordeCombatMemoryDecayMinutes = 20
+	#Evidence removed from each remembered combat category per decay step.
+	#Range: 1 ~ 30
+	hordeCombatMemoryDecayAmount = 6
+	#Evidence multiplier for observed firearm combat. Suppressed fire is automatically discounted further.
+	#Range: 0.0 ~ 4.0
+	hordeCombatMemoryRangedEvidenceMultiplier = 1.0
+	#Evidence multiplier for explosive resistance experienced directly or during recent contact.
+	#Range: 0.0 ~ 4.0
+	hordeCombatMemoryExplosiveEvidenceMultiplier = 1.25
+	#Evidence multiplier for direct player melee against a persistent horde member.
+	#Range: 0.0 ~ 4.0
+	hordeCombatMemoryCloseEvidenceMultiplier = 0.85
+	#Maximum behavioral influence of combat memory on scout/flank/dispersion choices. This never modifies infected combat stats.
+	#Range: 0.0 ~ 1.0
+	hordeCombatMemoryTacticalInfluence = 0.3
+	#Detects large-scale events from the real persistent simulation: migrations, convergence, quiet infected sectors, displacement waves and horde collisions.
+	emergentWorldEventsEnabled = true
+	#Interval between lightweight scans for emergent world-scale infected events.
+	#Range: 10 ~ 180
+	worldEventScanIntervalSeconds = 30
+	#Minimum combined infected population before several aligned roaming hordes can be reported as a mass migration.
+	#Range: 24 ~ 1024
+	massMigrationMinimumPopulation = 60
+	#Regional infestation required before a low-activity area can become a quiet-sector event.
+	#Range: 10.0 ~ 100.0
+	quietSectorInfestationThreshold = 68.0
+	#Regional infestation pressure required before an existing roaming horde can be pushed outward into a lower-pressure neighboring region.
+	#Range: 20.0 ~ 100.0
+	displacementWaveInfestationThreshold = 86.0
+	#Allows a persistent horde that suffers severe losses in one encounter to break contact and enter a recovery migration.
+	hordeRetreatEnabled = true
+	#Minimum confirmed losses in the current encounter before a persistent horde can retreat.
+	#Range: 2 ~ 64
+	hordeRetreatMinimumLosses = 5
+	#Fraction of the encounter's starting strength that must be lost before a persistent horde can retreat.
+	#Range: 0.1 ~ 0.9
+	hordeRetreatLossRatio = 0.35
+	#Real-time Minecraft minutes a defeated persistent horde remains in recovery after retreating.
+	#Range: 1 ~ 30
+	hordeRecoveryMinutes = 6
+	#Population at which a fully abstract horde may split into two persistent groups while conserving total population.
+	#Range: 24 ~ 512
+	hordeSplitPopulation = 84
+	#Regional infestation required before an abstract horde can slowly recruit from the local infected background population.
+	#Range: 0.0 ~ 100.0
+	hordeRecruitmentInfestationThreshold = 18.0
+	#Maximum population an abstract horde may recruit per ecology cycle. Recruitment consumes regional infestation.
+	#Range: 0 ~ 16
+	hordeRecruitmentMaxPerCycle = 2
+	#How many infestation-region cells away a roaming horde searches for recent activity or established infestation when choosing a destination.
+	#Range: 1 ~ 24
+	hordeDestinationSearchRegions = 8
+	#Half-life in Minecraft minutes of short-term regional activity memory used by roaming hordes.
+	#Range: 0.5 ~ 30.0
+	regionalActivityHalfLifeMinutes = 4.0
+	#How strongly noise contributes to short-term regional activity compared with long-term infestation.
+	#Range: 0.0 ~ 3.0
+	regionalActivityNoiseGain = 0.16
+	#Enables a conserved regional background infected population. Director spawns and newly seeded persistent hordes consume bodies; dead infected stay gone; quiet regions recover by transfer from neighboring regions.
+	regionalPopulationEnabled = true
+	#Maximum background infected reserve represented by one population region.
+	#Range: 16 ~ 512
+	regionalPopulationCapacity = 96
+	#Initial reserve fraction for a region that has never been simulated. This is the world's background population baseline, not regeneration.
+	#Range: 0.1 ~ 1.0
+	regionalPopulationInitialFillRatio = 0.78
+	#Minecraft minutes between slow regional population-diffusion passes.
+	#Range: 1 ~ 30
+	regionalPopulationRebalanceMinutes = 2
+	#Depleted regions pull bodies from neighbors until this fraction of capacity is reached, if donors are available.
+	#Range: 0.1 ~ 1.0
+	regionalPopulationRecoveryTargetRatio = 0.68
+	#Neighboring regions will not donate below this fraction of their population capacity.
+	#Range: 0.0 ~ 0.95
+	regionalPopulationDonorFloorRatio = 0.48
+	#Maximum bodies transferred into one depleted region during one diffusion pass.
+	#Range: 0.0 ~ 64.0
+	regionalPopulationTransferPerCycle = 4.0
+	#Quando muitos infectados são mortos por jogadores na mesma região em pouco tempo, impede novos corpos locais de spawnarem por alguns dias de Minecraft. Hordas persistentes já existentes ainda podem atravessar a área.
+	regionalKillSuppressionEnabled = true
+	#Mortes por jogador necessárias na mesma região durante a janela para ativar a supressão temporária de spawn.
+	#Range: 4 ~ 256
+	regionalKillSuppressionThreshold = 20
+	#Janela, em dias de Minecraft, usada para contar as mortes que podem limpar temporariamente uma região.
+	#Range: 1 ~ 14
+	regionalKillSuppressionWindowDays = 2
+	#Duração, em dias de Minecraft, em que uma região limpa fica sem novos spawns locais do Director/população regional.
+	#Range: 1 ~ 30
+	regionalKillSuppressionDays = 3
+	#Enables long-term regional infestation memory separate from short-term local threat.
+	regionalInfestationEnabled = true
+	#Horizontal size in blocks of one persistent infestation region.
+	#Range: 32 ~ 512
+	infestationRegionSize = 128
+	#Passive infestation lost per Minecraft day in inactive regions.
+	#Range: 0.0 ~ 50.0
+	infestationDecayPerDay = 2.0
+	#How strongly loud repeated activity feeds long-term infestation.
+	#Range: 0.0 ~ 2.0
+	infestationNoiseGain = 0.055
+	#Long-term infestation removed when a player kills an infected.
+	#Range: 0.0 ~ 20.0
+	infestationKillReduction = 0.85
+	#Turns persistent regional infestation into staged local hotspots (Dormant, Active, Established, Overrun) that affect Director pressure and can be suppressed by clearing and keeping a region quiet.
+	infestationHotspotsEnabled = true
+	#Ticks between hotspot evaluations around participating players. Evaluation only inspects loaded regional state and does not force chunk loads.
+	#Range: 20 ~ 1200
+	hotspotEvaluationIntervalTicks = 100
+	#Maximum unique player regions reconciled per hotspot pass before adaptive-performance scaling. Extra regions are processed round-robin on later passes instead of causing one large entity-query spike.
+	#Range: 1 ~ 64
+	hotspotEvaluationRegionBudget = 8
+	#Regional infestation required for an Active hotspot.
+	#Range: 1.0 ~ 95.0
+	hotspotActiveThreshold = 18.0
+	#Regional infestation required for an Established hotspot. Keep this above hotspotActiveThreshold.
+	#Range: 2.0 ~ 98.0
+	hotspotEstablishedThreshold = 42.0
+	#Regional infestation required for an Overrun hotspot. Keep this above hotspotEstablishedThreshold.
+	#Range: 3.0 ~ 100.0
+	hotspotOverrunThreshold = 72.0
+	#How far below the current stage threshold infestation must fall before cleanup time can accumulate. Prevents stage flicker near a threshold.
+	#Range: 0.0 ~ 30.0
+	hotspotRegressionHysteresis = 6.0
+	#Seconds a hotspot must remain below its infestation threshold, under the infected-count cap and quiet enough before it regresses one stage.
+	#Range: 5 ~ 1800
+	hotspotCleanupHoldSeconds = 90
+	#Maximum loaded infected inside the infestation region while cleanup progress may accumulate.
+	#Range: 0 ~ 64
+	hotspotCleanupMaxInfected = 4
+	#Maximum short-term regional activity while cleanup progress may accumulate. Loud fighting resets the hold even if infestation has already fallen.
+	#Range: 0.0 ~ 100.0
+	hotspotCleanupMaxActivity = 6.0
+	#Extra infestation removed when sustained cleanup successfully regresses a hotspot stage. Keeps a freshly suppressed stage from immediately bouncing back.
+	#Range: 0.0 ~ 25.0
+	hotspotCleanupCompletionInfestationReduction = 4.0
+	#Director spawn-pressure multiplier while standing in an Active hotspot. Regional population reserves still cap real bodies.
+	#Range: 1.0 ~ 2.5
+	hotspotActiveSpawnPressureMultiplier = 1.08
+	#Director spawn-pressure multiplier in an Established hotspot.
+	#Range: 1.0 ~ 3.0
+	hotspotEstablishedSpawnPressureMultiplier = 1.18
+	#Director spawn-pressure multiplier in an Overrun hotspot.
+	#Range: 1.0 ~ 4.0
+	hotspotOverrunSpawnPressureMultiplier = 1.32
+	#Normal Director group-size multiplier in Established hotspots.
+	#Range: 1.0 ~ 2.5
+	hotspotEstablishedGroupSizeMultiplier = 1.1
+	#Normal Director group-size multiplier in Overrun hotspots.
+	#Range: 1.0 ~ 3.0
+	hotspotOverrunGroupSizeMultiplier = 1.22
+	#Enables subtle local atmosphere and entry warnings in Established/Overrun infestation hotspots. These clues never reveal exact infected positions.
+	hotspotAmbientCluesEnabled = true
+	#Derives a short-term hotspot pressure state from recent regional activity plus the persistent hotspot stage. This lets noise/fighting stir an entrenched region without creating another population or save layer.
+	hotspotDynamicPressureEnabled = true
+	#Virtual recent-activity points contributed by each hotspot stage when calculating dynamic pressure. Active gets 1x, Established 2x and Overrun 3x this value.
+	#Range: 0.0 ~ 40.0
+	hotspotPressureStageActivityBonus = 10.0
+	#Dynamic hotspot pressure score required for STIRRED.
+	#Range: 0.0 ~ 100.0
+	hotspotPressureStirredThreshold = 10.0
+	#Dynamic hotspot pressure score required for AGITATED. Keep above the stirred threshold.
+	#Range: 0.0 ~ 100.0
+	hotspotPressureAgitatedThreshold = 30.0
+	#Dynamic hotspot pressure score required for FRENZY. Keep above the agitated threshold.
+	#Range: 0.0 ~ 100.0
+	hotspotPressureFrenzyThreshold = 60.0
+	#Maximum extra Director spawn-pressure fraction at 100 dynamic pressure. 0.20 means up to +20% on top of the hotspot stage multiplier; conserved regional population still caps bodies.
+	#Range: 0.0 ~ 1.5
+	hotspotPressureMaxSpawnBonus = 0.2
+	#Maximum multiplier applied to bait/corpse scent response inside a fully stirred hotspot. This affects investigation radius/response budget, not survivor invisibility or sound.
+	#Range: 1.0 ~ 3.0
+	hotspotPressureMaxScentMultiplier = 1.35
+	#Maximum Brute siege-work multiplier in a fully stirred hotspot. All existing breach policy, hardness, mutation-budget and protection checks still apply.
+	#Range: 1.0 ~ 2.5
+	hotspotPressureMaxSiegeWorkMultiplier = 1.28
+	#Maximum multiplier for the damaged-fortification preference while selecting weak points in a fully stirred hotspot. It changes focus, not which blocks are legal to breach.
+	#Range: 1.0 ~ 3.0
+	hotspotPressureMaxWeakPointFocusMultiplier = 1.4
+	#Enables local Last Stand crises that emerge only from already-established hotspot pressure. Crises concentrate existing simulation pressure and never create a separate infected population.
+	crisisEventsEnabled = true
+	#Ticks between lightweight crisis evaluations. Active-event regional entity counts are only sampled at this cadence.
+	#Range: 20 ~ 400
+	crisisEvaluationIntervalTicks = 40
+	#Seconds an Established/Overrun region must remain at least AGITATED and above the activity/population gates before a natural crisis begins.
+	#Range: 5 ~ 600
+	crisisTriggerHoldSeconds = 45
+	#Minimum short-term regional activity required while building toward a natural Last Stand crisis.
+	#Range: 0.0 ~ 100.0
+	crisisTriggerActivity = 26.0
+	#Minimum conserved regional reserve required to naturally begin a crisis. Prevents cleared sectors from manufacturing a siege out of nothing.
+	#Range: 0 ~ 256
+	crisisMinimumRegionalPopulation = 12
+	#Warning lead time before a crisis enters its Assault phase.
+	#Range: 3 ~ 180
+	crisisWarningSeconds = 22
+	#Maximum Assault time before the crisis enters Breakpoint even if survivors have not yet reached half of the containment target.
+	#Range: 15 ~ 600
+	crisisAssaultBeforeBreakpointSeconds = 95
+	#Minimum time spent in Breakpoint before the event may resolve. Prevents a pre-bank of kills from ending the final push instantly.
+	#Range: 0 ~ 180
+	crisisMinimumBreakpointSeconds = 18
+	#Hard maximum duration of one crisis. Reaching it disperses the concentrated pressure without granting the containment reward.
+	#Range: 60 ~ 1800
+	crisisMaxDurationSeconds = 300
+	#Seconds with no participating survivor in the crisis region before the encounter is abandoned and put on cooldown.
+	#Range: 10 ~ 600
+	crisisAbandonSeconds = 55
+	#Seconds between compact action-bar progress updates during an active crisis.
+	#Range: 3 ~ 120
+	crisisFeedbackIntervalSeconds = 15
+	#Minecraft minutes before the same region may naturally host another crisis after one ends or is abandoned.
+	#Range: 1 ~ 240
+	crisisCooldownMinutes = 18
+	#Base infected containment target for a Last Stand. Existing loaded bodies plus conserved regional reserve cap the target when regional population is enabled.
+	#Range: 1 ~ 128
+	crisisBaseKillTarget = 14
+	#Additional containment target for each participating survivor beyond the first.
+	#Range: 0 ~ 64
+	crisisExtraKillsPerPlayer = 4
+	#Extra containment target when a crisis begins in an Overrun hotspot.
+	#Range: 0 ~ 64
+	crisisOverrunBonusKills = 5
+	#Maximum loaded infected remaining in the crisis region when the kill target has been met for successful containment.
+	#Range: 0 ~ 64
+	crisisResolveMaxLocalInfected = 5
+	#Extra persistent infestation removed from the region after a successful Last Stand, on top of the normal per-kill reductions.
+	#Range: 0.0 ~ 30.0
+	crisisSuccessInfestationReduction = 5.0
+	#Lets the warning phase redirect one already-existing fully abstract roaming horde toward the crisis if it is close enough. No new horde is created by this option.
+	crisisConvergeRoamingHorde = true
+	#Maximum distance at which an existing fully abstract roaming horde may be redirected toward a new crisis.
+	#Range: 64.0 ~ 2048.0
+	crisisHordeRedirectRange = 720.0
+	#Director spawn-pressure multiplier during the Assault phase. Regional population and local/global caps remain authoritative.
+	#Range: 1.0 ~ 3.0
+	crisisAssaultSpawnMultiplier = 1.24
+	#Director spawn-pressure multiplier during the Breakpoint phase.
+	#Range: 1.0 ~ 4.0
+	crisisBreakpointSpawnMultiplier = 1.42
+	#Normal Director group-size multiplier during Assault.
+	#Range: 1.0 ~ 2.5
+	crisisAssaultGroupMultiplier = 1.1
+	#Normal Director group-size multiplier during Breakpoint.
+	#Range: 1.0 ~ 3.0
+	crisisBreakpointGroupMultiplier = 1.22
+	#Maximum special-infected weight multiplier at Breakpoint. Local special caps and progression locks still win.
+	#Range: 1.0 ~ 2.5
+	crisisBreakpointSpecialMultiplier = 1.28
+	#Maximum legal Brute breach-work multiplier at Breakpoint. This never bypasses protection, hardness or mutation-budget checks.
+	#Range: 1.0 ~ 2.0
+	crisisBreakpointSiegeMultiplier = 1.18
+	#Maximum extra focus on already-valid weak points during Breakpoint. It does not make new blocks breachable.
+	#Range: 1.0 ~ 2.5
+	crisisBreakpointWeakPointMultiplier = 1.22
+	#Bleeding survivors leave short-lived scent nodes that specialized infected can track.
+	bloodTrackingEnabled = true
+	#Base lifetime of one blood/scent node.
+	#Range: 10 ~ 600
+	bloodTrailLifetimeSeconds = 75
+	#Minimum time between scent nodes while a bleeding survivor moves.
+	#Range: 5 ~ 200
+	bloodTrailDropIntervalTicks = 30
+	#Scent lifetime multiplier when rain reaches the node. 0.35 means rain erases trails much faster.
+	#Range: 0.05 ~ 1.0
+	rainBloodTrailLifetimeMultiplier = 0.35
+	#Enables the Tracker infected archetype, specialized in following blood trails.
+	enableTrackers = true
+	#Base chance for eligible special spawns to become Trackers.
+	#Range: 0.0 ~ 0.6
+	trackerSpawnChance = 0.045
+	#Earliest apocalypse day on which Trackers can naturally appear.
+	#Range: 1 ~ 10000
+	trackerMinimumDay = 6
+	#Maximum Trackers around one spawn area.
+	#Range: 0 ~ 32
+	maxLocalTrackers = 3
+	#Maximum radius in which a Tracker searches for fresh scent nodes.
+	#Range: 8 ~ 160
+	trackerScentSenseRadius = 56
+	#Radius in which a Tracker can pull nearby idle infected toward scent evidence it has successfully followed.
+	#Range: 0 ~ 48
+	trackerPackSignalRadius = 16
+	#Enables throwable scent bait. Bait is a smell distraction, not an acoustic event, and does not fabricate gunfire/noise evidence.
+	scentBaitEnabled = true
+	#Seconds a deployed scent bait remains chemically attractive before fading.
+	#Range: 5 ~ 300
+	scentBaitDurationSeconds = 55
+	#Base radius in which idle infected can smell deployed scent bait.
+	#Range: 4.0 ~ 96.0
+	scentBaitRadius = 28.0
+	#Tracker smell multiplier for bait. Trackers are deliberately more vulnerable to scent deception than ordinary infected.
+	#Range: 1.0 ~ 4.0
+	scentBaitTrackerRadiusMultiplier = 1.65
+	#Allows fresh non-infected living-entity deaths to leave a short-lived corpse scent that idle infected may investigate.
+	corpseScentEnabled = true
+	#Seconds a fresh corpse scent remains readable. No corpse entity is created; only ephemeral scent evidence is simulated.
+	#Range: 5 ~ 300
+	corpseScentDurationSeconds = 45
+	#Base radius in which ordinary infected can notice fresh corpse scent.
+	#Range: 4.0 ~ 80.0
+	corpseScentRadius = 20.0
+	#Tracker smell multiplier for corpse scent.
+	#Range: 1.0 ~ 4.0
+	corpseScentTrackerRadiusMultiplier = 1.35
+	#Maximum simultaneous bait/corpse scent attractors retained per dimension. Blood breadcrumbs use a separate bounded pool.
+	#Range: 8 ~ 512
+	maxScentAttractorNodes = 96
+	#Maximum static scent attractors evaluated each scent update. This keeps corpse-heavy areas from causing large entity-query spikes.
+	#Range: 1 ~ 64
+	scentAttractorPulseBudget = 12
+	#Maximum idle infected one static scent attractor can redirect during one evaluation.
+	#Range: 1 ~ 64
+	scentAttractorMaxAlertsPerPulse = 10
+	#Enables Odor Suppressant: temporary counter-scent that weakens new blood trails and chemically dampens the user's recent existing trail.
+	odorSuppressantEnabled = true
+	#Duration of one Odor Suppressant application.
+	#Range: 10 ~ 600
+	odorSuppressantDurationSeconds = 90
+	#Multiplier applied to blood-scent strength while suppressed. 0.18 means new trail evidence is only 18% as strong.
+	#Range: 0.0 ~ 1.0
+	odorSuppressantScentMultiplier = 0.18
+	#Multiplier applied to breadcrumb spacing while Odor Suppressant is active. Higher values leave fewer scent nodes.
+	#Range: 1.0 ~ 8.0
+	odorSuppressantTrailIntervalMultiplier = 2.2
+	#When suppressant is applied, remaining lifetime of that survivor's existing blood trail is multiplied by this value.
+	#Range: 0.0 ~ 1.0
+	odorSuppressantOldTrailRemainingMultiplier = 0.35
+	#Enables the throwable Makeshift Noise Maker distraction item.
+	noiseMakerEnabled = true
+	#How long a Noise Maker keeps producing attraction pulses after impact.
+	#Range: 3 ~ 120
+	noiseMakerPulseSeconds = 16
+	#Base attraction radius of a deployed Noise Maker.
+	#Range: 12.0 ~ 256.0
+	noiseMakerRadius = 72.0
+	#Enables the Emergency Radio, which reports approximate nearby roaming-horde movement.
+	emergencyRadioEnabled = true
+	#Maximum detection range of the Emergency Radio. Reports remain intentionally approximate.
+	#Range: 128 ~ 10000
+	emergencyRadioRange = 2200
+	#Persists long-lived region-level evidence of where roaming hordes have crossed the world.
+	migrationCorridorsEnabled = true
+	#Migration-corridor pressure lost per Minecraft day. Lower values make old horde routes remain readable longer.
+	#Range: 0.0 ~ 50.0
+	migrationCorridorDecayPerDay = 8.0
+	#Chance that an abstract horde follows a nearby established migration corridor after recent survivor activity has been considered.
+	#Range: 0.0 ~ 1.0
+	migrationCorridorRouteInfluence = 0.28
+	#Allows survivors to occasionally notice environmental signs when physically crossing a strong migration corridor.
+	migrationFieldCluesEnabled = true
+	#Stores short-lived coarse trail evidence from real persistent-horde movement. Survey tools read historical evidence only, never live horde coordinates.
+	hordeTrailEvidenceEnabled = true
+	#Horizontal size, in blocks, of one short-lived horde-trail evidence cell. Smaller values give finer tracking but create more saved cells.
+	#Range: 16 ~ 128
+	hordeTrailCellSize = 48
+	#Base real-time minutes that fresh horde-trail evidence remains readable in dry weather.
+	#Range: 2 ~ 120
+	hordeTrailLifetimeMinutes = 14
+	#Minimum persistent horde population required to leave readable trail evidence.
+	#Range: 2 ~ 256
+	hordeTrailMinimumPopulation = 8
+	#Trail lifetime multiplier while raining. Rain and storms make recent passage harder to read.
+	#Range: 0.1 ~ 1.0
+	hordeTrailRainLifetimeMultiplier = 0.48
+	#Allows subtle local particles/action-bar clues when the survivor physically crosses fresh horde-trail evidence.
+	hordeTrailFieldCluesEnabled = true
+	#Makes deployed Noise Makers intentionally leave a deceptive survivor footprint for persistent hordes to investigate after the sound ends.
+	noiseMakerCounterIntelEnabled = true
+	#Extra survivor-footprint multiplier applied to Noise Maker pulses when counter-intelligence is enabled.
+	#Range: 0.0 ~ 4.0
+	noiseMakerCounterIntelFootprintMultiplier = 1.45
+	#Enables the Field Survey Kit, an analog tool that reads only local infestation, activity and migration evidence.
+	fieldSurveyKitEnabled = true
+	#Cooldown between Field Survey Kit readings.
+	#Range: 1 ~ 120
+	fieldSurveyCooldownSeconds = 8
+	#Enables regional territorial consequences derived from horde traffic, infestation, recent activity and infected presence.
+	territorialDynamicsEnabled = true
+	#Base chance that an abstract horde pauses in a suitable low-activity infested region after reaching a destination.
+	#Range: 0.0 ~ 0.9
+	hordeRestChance = 0.22
+	#Base duration in Minecraft minutes of a persistent horde rest/staging stop.
+	#Range: 1 ~ 30
+	hordeRestMinutes = 4
+	#Half-life in Minecraft minutes of persistent horde-presence pressure in a region.
+	#Range: 1.0 ~ 60.0
+	territoryPresenceHalfLifeMinutes = 8.0
+	#How much regional depletion recovers per Minecraft day after hordes move on.
+	#Range: 0.0 ~ 100.0
+	territoryDepletionRecoveryPerDay = 18.0
+	#How strongly territorial state affects normal Director spawn pressure. 0 disables the gameplay effect while retaining tracking.
+	#Range: 0.0 ~ 1.0
+	territorySpawnPressureInfluence = 0.65
+	#Allows subtle field observations when entering staging, depleted or hot territorial regions.
+	territoryFieldCluesEnabled = true
+	#Enables the physical Field Intelligence Journal used to retain observed radio contacts, surveys and manual route markers.
+	intelligenceJournalEnabled = true
+	#Maximum observation/marker entries stored inside one journal item. Oldest entries are discarded first.
+	#Range: 8 ~ 256
+	intelligenceJournalCapacity = 48
+	#Automatically records Emergency Radio contacts/world events when the survivor carries an Intelligence Journal.
+	journalAutoRecordRadio = true
+	#Automatically records local Field Survey Kit readings when the survivor carries an Intelligence Journal.
+	journalAutoRecordSurvey = true
+	#Maximum age, in real-time minutes, of an observed radio contact that may still warn a journal evacuation route. The route planner never queries live horde positions.
+	#Range: 1 ~ 240
+	journalContactWarningMaxAgeMinutes = 30
+	#Enables coarse persistent survivor-footprint evidence created by actual survivor activity. Hordes never receive live player coordinates from this system.
+	survivorFootprintEnabled = true
+	#Real-time half-life, in minutes, of regional survivor footprint. Staying quiet lets a previously exposed base gradually go dark.
+	#Range: 2.0 ~ 240.0
+	survivorFootprintHalfLifeMinutes = 36.0
+	#Global multiplier applied to footprint gained from survivor noise/work such as gunfire, explosions and construction.
+	#Range: 0.0 ~ 4.0
+	survivorFootprintNoiseGain = 1.0
+	#Small footprint added per sustained-presence sample. Travel leaves little trace; repeatedly occupying one region accumulates evidence.
+	#Range: 0.0 ~ 2.0
+	survivorFootprintPresenceGain = 0.12
+	#Seconds between quiet survivor-presence samples used by the footprint system.
+	#Range: 5 ~ 300
+	survivorFootprintPresenceIntervalSeconds = 30
+	#Minimum regional footprint required before an abstract horde can plausibly discover survivor evidence there.
+	#Range: 1.0 ~ 100.0
+	survivorFootprintDiscoveryThreshold = 22.0
+	#How many coarse infestation regions around an abstract horde may be inspected for survivor evidence during a scout pass.
+	#Range: 1 ~ 8
+	survivorFootprintDiscoverySearchRegions = 3
+	#Minimum seconds between off-screen footprint discovery checks for the same persistent horde.
+	#Range: 10 ~ 600
+	survivorFootprintScoutScanSeconds = 45
+	#Base probability scale used when a horde evaluates discoverable survivor evidence. Stronger/fresher evidence and tracker-heavy groups improve the final chance.
+	#Range: 0.0 ~ 1.0
+	survivorFootprintDiscoveryChance = 0.42
+	#How long a horde remembers a discovered survivor sector without finding fresh evidence before the lead is discarded.
+	#Range: 1 ~ 120
+	survivorFootprintLeadMemoryMinutes = 12
+
+	[living_hordes.siege_intelligence]
+		#Enables conservative loaded-horde blockage recognition. Recognition alone never breaks or places blocks; siege actions consume this state separately.
+		siegeIntelligenceEnabled = true
+		#Minimum simultaneously loaded horde members required before group-level siege assessment can escalate.
+		#Range: 2 ~ 32
+		siegeMinimumLoadedMembers = 4
+		#Minimum ticks between group-level siege evaluations. The Director's own detail cadence may make actual checks less frequent.
+		#Range: 20 ~ 400
+		siegeEvaluationIntervalTicks = 40
+		#How long a real infected observation/last-known-target memory may justify escalation beyond simple repathing. Horde destination memory alone cannot start a siege.
+		#Range: 4 ~ 120
+		siegeTargetEvidenceSeconds = 20
+		#Approximate time of repeated poor route progress before a horde starts treating the route as a genuine blockage.
+		#Range: 3 ~ 60
+		siegeStallSeconds = 10
+		#Additional confirmation time after the initial stall before INVESTIGATING_BLOCKAGE may become SIEGE.
+		#Range: 2 ~ 60
+		siegeAssessmentSeconds = 8
+		#Maximum practical distance around the horde's known target where route blockage may escalate into siege assessment.
+		#Range: 10.0 ~ 72.0
+		siegeAssessmentRadius = 28.0
+		#Fraction of measured loaded members that must appear stalled before the coordinator treats congestion as group-level evidence.
+		#Range: 0.15 ~ 1.0
+		siegeMinimumStalledFraction = 0.4
+		#Recent hard custom-path failures that can corroborate a blocked route even when navigation-state sampling is noisy.
+		#Range: 1 ~ 24
+		siegeMinimumPathFailures = 2
+		#Mean blocks of approach progress between evaluations considered meaningful route recovery.
+		#Range: 0.1 ~ 8.0
+		siegeProgressEpsilon = 1.25
+		#Consecutive meaningful-progress evaluations required to collapse an escalated siege context back to normal pathing.
+		#Range: 1 ~ 8
+		siegeRecoveryEvaluations = 2
+		#Lets a loaded horde turn the shared siege state into complementary temporary roles. Does not grant hidden survivor knowledge, block scanning or block damage.
+		cooperativeSiegeRolesEnabled = true
+		#Maximum Brutes temporarily assigned to the BREACHER lane for one loaded horde. Role assignment only positions them; block damage is controlled separately.
+		#Range: 0 ~ 8
+		siegeMaxBreachers = 2
+		#Maximum Armored/extra heavy infected assigned to the VANGUARD pressure lane during one loaded siege.
+		#Range: 0 ~ 12
+		siegeMaxVanguards = 3
+		#Multiplier applied to normal flank radius while a horde is cooperatively probing a confirmed blockage.
+		#Range: 0.75 ~ 3.0
+		siegeFlankRadiusMultiplier = 1.35
+		#How much wider Tracker/scout probe lanes are than ordinary siege flank lanes.
+		#Range: 1.0 ~ 3.0
+		siegeScoutProbeMultiplier = 1.55
+		#Approximate blocks Screamer/support roles stay behind the shared blockage anchor when no direct combat goal is controlling them.
+		#Range: 3.0 ~ 24.0
+		siegeSupportBackoff = 8.0
+		#Small horizontal spread around the shared pressure anchor for core/vanguard members, preventing one-block pileups.
+		#Range: 1 ~ 10
+		siegePressureSpread = 4
+
+		[living_hordes.siege_intelligence.safe_breaching]
+			#Allows Brutes assigned as BREACHER to damage explicitly tagged weak blocks, but only during a confirmed SIEGE.
+			siegeBlockBreachingEnabled = true
+			#When enabled, siege block damage is completely disabled while the vanilla mobGriefing gamerule is false.
+			siegeBreachingRequiresMobGriefing = true
+			#Maximum center-to-center reach in blocks for a Brute to work on the first tagged obstruction toward the horde's confirmed last-known target.
+			#Range: 1.5 ~ 6.0
+			siegeBreachReach = 3.25
+			#Hardness ceiling for siege damage even when a block is present in the zombieapocalypse:siege_breachable tag. Negative/unbreakable hardness is always protected.
+			#Range: 0.0 ~ 50.0
+			siegeBreachMaxHardness = 3.0
+			#Minimum ticks between breaching hits from the same Brute. Group budgets and concurrent-target limits apply in addition to this cadence.
+			#Range: 4 ~ 100
+			siegeBreachHitIntervalTicks = 12
+			#Breaching work contributed by one valid Brute hit. Multiple BREACHER Brutes may contribute to the same obstruction.
+			#Range: 0.1 ~ 20.0
+			siegeBreachWorkPerHit = 1.0
+			#Work required per point of block hardness, in addition to one base unit. Higher values make tagged blocks take more repeated impacts to fail.
+			#Range: 0.25 ~ 40.0
+			siegeBreachWorkPerHardness = 4.0
+			#Maximum blocks one horde may actually destroy through siege breaching per Minecraft minute. Set to 0 to keep recognition/roles but forbid destruction.
+			#Range: 0 ~ 128
+			siegeBreachBudgetPerMinute = 8
+			#Maximum different block positions one horde may actively damage at once. This bounds client crack updates and world mutation pressure.
+			#Range: 1 ~ 8
+			siegeMaxConcurrentBreaches = 2
+			#Seconds without another valid hit before partial damage on a siege obstruction is discarded and its crack overlay cleared.
+			#Range: 1 ~ 60
+			siegeBreachProgressTimeoutSeconds = 6
+			#Short horde-wide pause after a block is successfully breached before the next obstruction may receive work.
+			#Range: 0 ~ 200
+			siegeBreachBlockCooldownTicks = 14
+			#Protects every block with a live BlockEntity (chests, barrels, machines, modded containers, etc.) even if a datapack accidentally adds it to the breachable tag.
+			siegeProtectBlockEntities = true
+			#Whether blocks destroyed by siege breaching drop their normal items. Disabled by default to avoid easy farming/duplication loops.
+			siegeBreachDropsBlocks = false
+
+		[living_hordes.siege_intelligence.fortification_integrity]
+			#Enables persistent reinforcement of tagged vanilla/modded blocks using Barricade Kits. Reinforcement is stored separately and never replaces the original block.
+			fortificationEnabled = true
+			#Prevents Barricade Kits from reinforcing blocks with BlockEntities such as chests and modded machines, even if a datapack adds them to the fortifiable tag.
+			fortificationProtectBlockEntities = true
+			#Structural work absorbed by a fresh tier-I fortification before siege damage reaches the original block.
+			#Range: 1.0 ~ 200.0
+			fortificationTierOneIntegrity = 8.0
+			#Structural work absorbed by a fresh tier-II fortification.
+			#Range: 1.0 ~ 400.0
+			fortificationTierTwoIntegrity = 18.0
+			#Structural work absorbed by a fresh tier-III fortification.
+			#Range: 1.0 ~ 800.0
+			fortificationTierThreeIntegrity = 34.0
+			#Integrity restored by one Repair Kit, capped at the fortification tier's current maximum.
+			#Range: 0.5 ~ 200.0
+			fortificationRepairPerKit = 12.0
+			#Multiplier converting one point of Brute breaching work into damage against fortification integrity. 1.0 means the same work scale as normal breaching.
+			#Range: 0.05 ~ 10.0
+			fortificationBreachDamageMultiplier = 1.0
+
+		[living_hordes.siege_intelligence.weak_point_pressure]
+			#Lets a confirmed loaded siege rank a small set of actionable weak points around blockage already discovered by navigation. It never scans around players or unloaded chunks.
+			siegeWeakPointTargetingEnabled = true
+			#Minimum ticks between weak-point rescans for one horde. Existing points are invalidated immediately when their block disappears.
+			#Range: 10 ~ 200
+			siegeWeakPointRescanTicks = 30
+			#Horizontal radius around the earned blockage centroid considered for doors/windows/gates and other breachable weak points.
+			#Range: 1 ~ 10
+			siegeWeakPointScanRadius = 5
+			#Maximum loaded block positions inspected per weak-point rescan. This hard cap prevents a large siege from becoming a terrain scanner.
+			#Range: 24 ~ 1024
+			siegeWeakPointInspectionBudget = 220
+			#Maximum ranked pressure lanes retained for one siege. Most infected still converge on the primary lane.
+			#Range: 1 ~ 6
+			siegeWeakPointMaxPressurePoints = 3
+			#Minimum blocks between retained pressure points so one doorway does not consume every lane slot with adjacent blocks.
+			#Range: 0.5 ~ 8.0
+			siegeWeakPointMinimumSeparation = 2.0
+			#Score bonus for blocks in zombieapocalypse:siege_weak_point_preferred. Larger values make doors/windows/gates more attractive without granting destruction permission.
+			#Range: 0.0 ~ 20.0
+			siegeWeakPointPreferredBonus = 3.25
+			#How strongly block hardness discourages a weak point relative to distance and preferred-entry tags.
+			#Range: 0.0 ~ 10.0
+			siegeWeakPointHardnessWeight = 1.35
+			#Additional score cost per remaining fortification-integrity point. Strong fresh barricades can redirect pressure toward a weaker entrance.
+			#Range: 0.0 ~ 2.0
+			siegeWeakPointFortificationWeight = 0.12
+			#Maximum preference gained as an existing fortification approaches zero integrity. This makes a visibly failing barricade attract more bodies.
+			#Range: 0.0 ~ 20.0
+			siegeWeakPointDamagedBonus = 4.0
+			#Approximate share of siege members deterministically assigned to the best weak point; the remainder may pressure secondary lanes.
+			#Range: 0.34 ~ 1.0
+			siegeWeakPointPrimaryShare = 0.72
+
+		[living_hordes.siege_intelligence.swarm_climbing]
+			#Allows CORE/VANGUARD infected in a confirmed siege to clamber onto an exact two-block barrier only when enough same-horde bodies are packed at its base. Runners keep their faster separate crowd boost.
+			swarmClimbEnabled = true
+			#Same-horde allies required near the base before a normal infected may attempt the slow mass climb.
+			#Range: 2 ~ 12
+			swarmClimbMinimumAllies = 4
+			#Local radius used during staggered climb checks to verify the supporting crowd.
+			#Range: 1.2 ~ 5.0
+			swarmClimbRadius = 2.35
+			#Ticks after a mass-climb attempt before that infected may try again. Combined with an elevation lock to prevent chained wall scaling.
+			#Range: 30 ~ 600
+			swarmClimbCooldownTicks = 90
+			#Maximum nearby same-horde infected simultaneously performing a mass climb. This keeps a wall from launching the whole horde at once.
+			#Range: 1 ~ 6
+			swarmClimbMaxConcurrentNearby = 2
+			#Small horizontal impulse used by the slow mass climb after the crowd/support geometry has been verified.
+			#Range: 0.1 ~ 0.45
+			swarmClimbForwardImpulse = 0.22
+			#Upward impulse for the slow mass climb. Landing and two-block geometry checks still cap reachable height.
+			#Range: 0.48 ~ 0.7
+			swarmClimbUpwardImpulse = 0.58
+
+		[living_hordes.siege_intelligence.vertical_pressure]
+			#Lets Runners vault a single local obstacle when a safe landing is verified. This never grants wall climbing or block placement.
+			runnerVaultEnabled = true
+			#Minimum ticks after a Runner vault/boost attempt before it may try another vertical maneuver. This prevents repeated wall-scaling chains.
+			#Range: 20 ~ 400
+			runnerVaultCooldownTicks = 55
+			#Horizontal impulse for a normal Runner vault over a low obstacle. Kept deliberately below sprint-launch values to avoid long jumps.
+			#Range: 0.2 ~ 0.65
+			runnerVaultForwardImpulse = 0.38
+			#Upward impulse for a normal low-obstacle vault.
+			#Range: 0.36 ~ 0.6
+			runnerVaultUpwardImpulse = 0.46
+			#Allows a flanking Runner in a confirmed SIEGE to use nearby same-horde bodies for one bounded boost onto a two-block fortification top. Requires a verified standable landing.
+			runnerCrowdBoostEnabled = true
+			#Nearby same-horde allies required before the two-block crowd boost is allowed.
+			#Range: 1 ~ 8
+			runnerCrowdBoostMinimumAllies = 2
+			#Radius used only during staggered boost checks to count nearby same-horde allies.
+			#Range: 1.5 ~ 5.0
+			runnerCrowdBoostRadius = 2.6
+			#Upward impulse for the siege-only two-block crowd boost. Geometry and cooldown checks still cap reachable height.
+			#Range: 0.5 ~ 0.72
+			runnerCrowdBoostUpwardImpulse = 0.62
+			#Breaching-work multiplier when a valid breach target is also tagged zombieapocalypse:siege_vertical_barriers (fences/walls). This does not make a protected or non-breachable block destructible.
+			#Range: 1.0 ~ 4.0
+			siegeVerticalBarrierWorkMultiplier = 1.55
+
+	[living_hordes.visual_awareness]
+		#Supplements vanilla targeting with staggered server-side sight/light awareness. Light alone creates only an investigation point and never reveals a hidden survivor identity.
+		visualAwarenessEnabled = true
+		#Base ticks between visual scans per infected. Existing AI distance/population LOD multiplies this cadence and entity ids stagger checks across ticks.
+		#Range: 4 ~ 200
+		visualScanIntervalTicks = 16
+		#Baseline range in blocks for a genuinely visible survivor. Archetype, movement, local block light and weather multipliers adjust the effective range.
+		#Range: 8.0 ~ 96.0
+		visualSurvivorRange = 38.0
+		#Maximum range emphasis for visible moving/sprinting survivors before archetype-specific movement sensitivity is applied.
+		#Range: 1.0 ~ 2.0
+		visualMovementRangeMultiplier = 1.16
+		#Allows exposed block light to create a temporary investigation point. This does not assign a live target, target UUID or siege evidence.
+		visualLightAttractionEnabled = true
+		#Baseline radius for sparse exposed-light probes. The scanner samples a small deterministic set of points; it never enumerates the full block volume.
+		#Range: 6.0 ~ 64.0
+		visualLightSearchRadius = 26.0
+		#Minimum BLOCK light level (0-15) that may be considered visually interesting. Skylight/daylight alone is not treated as a beacon.
+		#Range: 1 ~ 15
+		visualMinimumBlockLight = 11
+		#How long an exposed-light investigation remains useful without fresh visual evidence. Live-survivor memory still uses the normal target-memory rules.
+		#Range: 2 ~ 120
+		visualMemorySeconds = 12
+		#Maximum sparse local light-field samples per visual scan. Only bright samples spend the shared raycast budget.
+		#Range: 0 ~ 24
+		visualStaticLightSamples = 10
+		#Shared per-dimension raycast ceiling for visual checks. When exhausted, later infected defer naturally to a future staggered scan.
+		#Range: 4 ~ 512
+		visualRaycastBudgetPerTick = 48
+		#Visual range multiplier while raining.
+		#Range: 0.25 ~ 1.0
+		visualRainRangeMultiplier = 0.82
+		#Visual range multiplier during thunderstorms/heavy weather.
+		#Range: 0.2 ~ 1.0
+		visualThunderRangeMultiplier = 0.68
+		#How much stronger a new visual-light cue must be before it steals an active investigation from another area. Strong gunshots therefore beat ordinary lamps.
+		#Range: 1.0 ~ 3.0
+		visualRetargetHysteresis = 1.18
+
+	[living_hordes.human_perception]
+		#Lets human NPCs hear meaningful combat/noise cues. Hearing creates only an approximate investigation point, never a hidden live target.
+		humanHearingEnabled = true
+		#Global hearing-range multiplier for human NPCs when processing combat/noise cues.
+		#Range: 0.2 ~ 2.0
+		humanHearingRangeMultiplier = 0.9
+		#How long a human NPC keeps an acoustic investigation point when it has no directly seen infected.
+		#Range: 2 ~ 60
+		humanAcousticMemorySeconds = 10
+		#Ticks between bounded infected-visibility scans per human NPC. Entity ids stagger the scans.
+		#Range: 1 ~ 40
+		humanVisualScanIntervalTicks = 6
+		#Maximum baseline range for a human NPC to acquire an infected through real line of sight.
+		#Range: 8.0 ~ 96.0
+		humanVisualRange = 40.0
+		#Maximum nearest infected candidates ray-tested during one human visual scan.
+		#Range: 1 ~ 24
+		humanVisualCandidateLimit = 6
+		#How long a human NPC remembers the last position where it directly saw an infected.
+		#Range: 2 ~ 120
+		humanThreatMemorySeconds = 12
+		#Ticks after LOS closes before the human drops the live infected target. Last-known position memory remains separately.
+		#Range: 1 ~ 100
+		humanLoseSightTicks = 24
+
+	[living_hordes.human_combat]
+		#Enables autonomous firearm combat for human NPCs against directly visible infected targets.
+		humanCombatEnabled = true
+		#Maximum range at which a human NPC may fire. Perception may still remember/investigate beyond an immediately valid shot.
+		#Range: 6.0 ~ 96.0
+		humanCombatMaxRange = 42.0
+		#Base reaction delay after a newly seen infected becomes the live combat target.
+		#Range: 0 ~ 80
+		humanCombatReactionTicks = 10
+		#Random additional reaction delay, preventing synchronized robotic volleys.
+		#Range: 0 ~ 60
+		humanCombatReactionJitterTicks = 8
+		#Minimum aim-settle time before the first autonomous shot at a newly engaged target.
+		#Range: 0 ~ 40
+		humanCombatAimSettleTicks = 6
+		#Global multiplier for human angular aim error. Higher values make NPCs less accurate.
+		#Range: 0.15 ~ 4.0
+		humanCombatAccuracySpreadMultiplier = 1.0
+		#Minimum pause between AI-controlled bursts.
+		#Range: 1 ~ 80
+		humanCombatBurstPauseMinTicks = 5
+		#Maximum pause between AI-controlled bursts.
+		#Range: 1 ~ 120
+		humanCombatBurstPauseMaxTicks = 11
+		#Radius in blocks around the muzzle-to-target line that causes an NPC to hold fire for players/other human NPCs.
+		#Range: 0.1 ~ 2.5
+		humanCombatFriendlyFireCorridor = 0.65
+		#Directly seen ZA infected preempt player/faction/other-mob firefights. This never grants wall vision; the infected must be legitimately perceived.
+		humanCombatInfectedPriorityEnabled = true
+		#Lets human NPCs fight other hostile MONSTER-category mobs in addition to ZA infected and hostile factions/players.
+		humanCombatAttackHostileMobsEnabled = true
+		#Lets non-ZA hostile mobs acquire human survivor NPCs as combat targets. Existing targets are only replaced when the human is meaningfully closer, avoiding constant retarget thrash.
+		hostileMobsTargetHumanNpcsEnabled = true
+		#Ticks between staggered human-target scans for ordinary hostile mobs.
+		#Range: 4 ~ 100
+		hostileMobHumanScanIntervalTicks = 12
+		#Maximum range for ordinary hostile mobs to acquire a human NPC, also capped by the mob's FOLLOW_RANGE attribute.
+		#Range: 6.0 ~ 64.0
+		hostileMobHumanRange = 28.0
+		#Enables bounded tactical movement layered on top of firearm combat.
+		humanTacticalEnabled = true
+		#Allows humans to search nearby world geometry for cover while reloading or vulnerable.
+		humanTacticalCoverEnabled = true
+		#Minimum ticks between expensive tactical replanning passes. Existing moves continue between decisions.
+		#Range: 4 ~ 100
+		humanTacticalDecisionIntervalTicks = 16
+		#Maximum ticks a tactical movement order may remain active before it is abandoned/replanned.
+		#Range: 20 ~ 240
+		humanTacticalMoveTimeoutTicks = 70
+		#Maximum local radius sampled when looking for physical cover.
+		#Range: 3.0 ~ 20.0
+		humanTacticalCoverSearchRadius = 8.0
+		#Maximum standable positions sampled during one tactical search. Keeps cover/flank scoring bounded.
+		#Range: 4 ~ 40
+		humanTacticalCandidateLimit = 12
+		#Health fraction at or below which a human prioritizes retreat/space over holding position.
+		#Range: 0.05 ~ 0.95
+		humanTacticalRetreatHealthFraction = 0.32
+		#Lateral distance used when a human flanks a blocked/congested firing lane.
+		#Range: 2.0 ~ 18.0
+		humanTacticalFlankDistance = 7.0
+		#Consecutive friendly-fire holds required before the NPC deliberately changes angle.
+		#Range: 1 ~ 20
+		humanTacticalFriendlyHoldFlankThreshold = 4
+		#How long a friendly-fire blockage keeps flank intent active while a valid flank point is sought.
+		#Range: 10 ~ 240
+		humanTacticalForceFlankTicks = 80
+		#Lets rifle/support roles use longer controlled bursts when several visible infected occupy one local cluster.
+		humanTacticalSuppressionEnabled = true
+		#Radius around the current target used to count an infected cluster for suppression.
+		#Range: 2.0 ~ 14.0
+		humanTacticalSuppressionClusterRadius = 5.5
+		#Minimum infected in the target cluster before suppressive-fire behavior is considered.
+		#Range: 2 ~ 20
+		humanTacticalSuppressionMinInfected = 4
+		#Ticks a suppression intent persists once a qualifying cluster is detected.
+		#Range: 6 ~ 160
+		humanTacticalSuppressionDurationTicks = 36
+		#Lets armed humans walk backward while keeping their body/aim on a close hostile instead of always turning to flee.
+		humanTacticalBackpedalEnabled = true
+		#Base range in blocks where a healthy human starts controlled backpedaling from a close hostile. Role minimum range can still trigger a full retreat when more space is required.
+		#Range: 2.5 ~ 18.0
+		humanTacticalBackpedalStartRange = 7.0
+		#Approximate number of blocks sampled behind the human for one controlled backpedal move.
+		#Range: 1.5 ~ 8.0
+		humanTacticalBackpedalStep = 3.5
+		#Makes tactical movement avoid standing in or crossing the active firing lane of friendly/squad human NPCs when a reasonable alternative exists.
+		humanTacticalFriendlyLaneAvoidanceEnabled = true
+		#Width around a friendly NPC's muzzle-to-target line treated as a dangerous firing lane during movement planning.
+		#Range: 0.45 ~ 2.5
+		humanTacticalFriendlyLaneAvoidanceRadius = 1.05
+		#Lets human NPCs assess only directly visible local hostiles plus loaded collision geometry to avoid encirclement and bad escape lanes. It never turns remembered contacts into live danger telemetry.
+		humanDangerAwarenessEnabled = true
+		#Loaded radius used for bounded danger-awareness checks. Only hostiles personally visible to the NPC contribute to encirclement pressure.
+		#Range: 6.0 ~ 28.0
+		humanDangerAssessmentRange = 12.0
+		#Visible-hostile count that can independently qualify as overwhelming local pressure. The scan stops at a small bounded cap.
+		#Range: 3 ~ 12
+		humanDangerVisibleHostileLimit = 5
+		#Prevents human NPCs from chasing a visible hostile indefinitely away from their persistent camp/home anchor. The rule never follows hidden targets and only breaks outward pursuits.
+		humanPursuitDisciplineEnabled = true
+		#Base distance from the persistent camp/home anchor where outward pursuit starts becoming undesirable. Temperament and squad role adjust this leash.
+		#Range: 12.0 ~ 96.0
+		humanPursuitMaxAnchorDistance = 36.0
+		#Hard safety distance from the camp/home anchor where an outward chase is abandoned even for brave/aggressive roles. Threats between the NPC and camp remain engageable.
+		#Range: 18.0 ~ 128.0
+		humanPursuitHardAnchorDistance = 52.0
+
+	[living_hordes.human_factions]
+		#Roll selected NPC faction relationships once per newly created world from its seed, then persist them. Fixed relationships in faction JSON remain the fallback for pairs that are not randomized.
+		humanFactionRandomDiplomacyEnabled = true
+
+	[living_hordes.human_squads]
+		#Enables loaded squad communication, role formation and cohesion. Squad state never force-loads chunks.
+		humanSquadEnabled = true
+		#Maximum members assigned by the built-in squad creation/encounter helpers.
+		#Range: 2 ~ 16
+		humanSquadMaxMembers = 8
+		#Radius used by QA/encounter squad formation to find unsquadded same-faction humans.
+		#Range: 4.0 ~ 64.0
+		humanSquadRecruitRadius = 24.0
+		#Base ticks between bounded squad coordination passes per member. Entity ids stagger the work.
+		#Range: 2 ~ 60
+		humanSquadCoordinationIntervalTicks = 10
+		#Maximum loaded-member range for spoken/radio-style contact sharing. Contacts carry approximate positions only, never hidden entity ids.
+		#Range: 8.0 ~ 96.0
+		humanSquadCommunicationRange = 36.0
+		#How long a communicated approximate contact point remains useful without personal sight confirmation.
+		#Range: 2 ~ 60
+		humanSquadContactMemorySeconds = 8
+		#Minimum ticks between contact broadcasts from one member, preventing every firing tick from becoming squad chatter.
+		#Range: 5 ~ 100
+		humanSquadContactBroadcastCooldownTicks = 20
+		#Maximum deterministic horizontal error applied to shared contact positions at longer distances. Zero would make squad reports unrealistically exact.
+		#Range: 0 ~ 12
+		humanSquadContactMaxErrorBlocks = 4
+		#Distance from the loaded leader beyond which an idle member starts returning toward its role formation slot.
+		#Range: 3.0 ~ 32.0
+		humanSquadCohesionRange = 9.0
+		#Distance from the loaded leader beyond which formation precision is dropped and the member simply catches up to the leader.
+		#Range: 8.0 ~ 64.0
+		humanSquadRegroupRange = 24.0
+		#Base spacing multiplier for role-based non-combat formation positions around the leader.
+		#Range: 0.8 ~ 5.0
+		humanSquadFormationSpacing = 1.8
+		#Lets loaded squads temporarily break ordinary formation to recover critically wounded members. Rescue uses only the ally's known loaded position and never reveals hidden enemies.
+		humanSquadRescueEnabled = true
+		#Health fraction at or below which a loaded squad member counts as a critical casualty even without severe bleeding/trauma.
+		#Range: 0.15 ~ 0.7
+		humanSquadRescueCriticalHealthFraction = 0.38
+		#Maximum loaded-member distance for Medic/Shotgunner/Support rescue movement. Rescue never force-loads chunks.
+		#Range: 8.0 ~ 64.0
+		humanSquadRescueRange = 32.0
+		#Lets loaded squadmates cover retreating/critical allies and react to a Medic under direct attack. Responders must personally see any attacker; this never shares hidden live targets.
+		humanSquadCombatCooperationEnabled = true
+		#Maximum loaded-member range for combat-cover cooperation and Medic protection. This never force-loads chunks or grants LOS.
+		#Range: 8.0 ~ 48.0
+		humanSquadCombatCooperationRange = 24.0
+		#Enables bounded squad tactical callouts and their matching loaded-squad responses: cover requests, flanking notices, Medic protection, low-ammo cover and leader retreat orders. Responses never reveal a hidden live target.
+		humanSquadTacticalCommunicationEnabled = true
+		#Minimum per-NPC ticks between tactical callouts. This is separate from the shared speech budget so large firefights cannot become a wall of repeated lines.
+		#Range: 40 ~ 600
+		humanSquadTacticalCalloutCooldownTicks = 120
+		#Minimum per-NPC ticks between spoken acknowledgements to squad tactical callouts.
+		#Range: 30 ~ 600
+		humanSquadTacticalResponseCooldownTicks = 90
+		#How long loaded squadmates honor a visible leader's retreat call. The order changes retreat behavior but never transmits an enemy position.
+		#Range: 40 ~ 400
+		humanSquadLeaderRetreatOrderTicks = 120
+		#Lets loaded squadmates spread around an already-known approximate noise/last-known contact instead of stacking on one block. Search roles never reveal an entity or hidden target position.
+		humanSquadSearchCoordinationEnabled = true
+		#Horizontal spacing between point/left/right search lanes around an approximate clue. Only already-loaded terrain is used.
+		#Range: 2.0 ~ 10.0
+		humanSquadSearchSpreadBlocks = 4.0
+		#Base maximum distance a coordinated investigation may pull a survivor outward from its persistent camp/home anchor. Temperament, role and camp posture adjust this limit.
+		#Range: 12.0 ~ 80.0
+		humanSquadSearchMaxAnchorDistance = 32.0
+		#Base time a coordinated search member pauses and visually sweeps its assigned sector before giving up that approximate clue. Rear guards hold longer.
+		#Range: 8 ~ 120
+		humanSquadSearchHoldTicks = 30
+
+	[living_hordes.human_role_behavior]
+		#Enables Phase 60 role-specific decisions layered on top of generic human combat: leader focus calls, shotgun protection, marksman overwatch, rifleman flanks, support suppression tuning and scavenger supply runs.
+		humanRoleBehaviorEnabled = true
+		#Lets SCAVENGER-role humans collect useful dropped supplies and, when separately enabled, safe worldgen/ZA-marked container supplies while safe. Player-owned dropped items are deliberately ignored.
+		humanNpcScavengingEnabled = true
+		#Loaded radius in blocks used by a SCAVENGER to look for useful dropped supplies. This never loads chunks.
+		#Range: 4.0 ~ 32.0
+		humanNpcScavengeRange = 12.0
+		#Distance in blocks at which a SCAVENGER can transfer a selected dropped supply into its persistent reserve inventory.
+		#Range: 1.0 ~ 3.0
+		humanNpcScavengePickupRange = 1.65
+		#Base ticks between bounded dropped-supply scans by an idle SCAVENGER. Entity ids stagger scans and shared AI budgets still apply.
+		#Range: 8 ~ 200
+		humanNpcScavengeScanIntervalTicks = 28
+		#Navigation speed used by a safe SCAVENGER moving toward an already-selected supply drop.
+		#Range: 0.35 ~ 1.25
+		humanNpcScavengeMoveSpeed = 0.82
+		#Lets safe SCAVENGER humans loot useful supplies from worldgen/ZA-marked containers. Player-built generic storage is deliberately not eligible by default.
+		humanNpcContainerScavengingEnabled = true
+		#Loaded radius used to inspect block entities for worldgen/ZA-marked loot containers. No chunks are loaded by this scan.
+		#Range: 8.0 ~ 48.0
+		humanNpcContainerScavengeRange = 24.0
+		#Base ticks between bounded container scans by an idle SCAVENGER. Existing human-AI budgets and LOD still apply.
+		#Range: 20 ~ 400
+		humanNpcContainerScanIntervalTicks = 80
+		#Distance at which a SCAVENGER may inspect and transfer supplies from an eligible container.
+		#Range: 1.5 ~ 4.5
+		humanNpcContainerInteractionRange = 2.6
+		#Makes scavengers abort supply runs when wounded or when a real remembered threat appears, then return to their loaded home/camp before starting another run.
+		humanNpcExpeditionSafetyEnabled = true
+		#Minimum recovery/caution cooldown after a scavenger aborts an expedition. The NPC still returns to camp during this window.
+		#Range: 40 ~ 1200
+		humanNpcScavengeAbortCooldownTicks = 200
+		#Enables low-priority persistent survivor routines around a home/camp anchor. Combat, investigation, medicine, squad regrouping, player commands and scavenging always take priority.
+		humanNpcRoutinesEnabled = true
+		#Base ticks between idle routine decisions. Human-AI LOD/budgets may stretch this cadence for distant survivors.
+		#Range: 20 ~ 400
+		humanNpcRoutineDecisionIntervalTicks = 70
+		#Base patrol radius around a survivor's persistent home/camp anchor. Role and temperament apply bounded multipliers; routines never force-load chunks.
+		#Range: 4.0 ~ 48.0
+		humanNpcPatrolRadius = 16.0
+		#Distance from the persistent home/camp anchor beyond which an idle independent survivor or squad leader returns toward camp.
+		#Range: 8.0 ~ 80.0
+		humanNpcHomeReturnRadius = 28.0
+		#Distance from the home/camp anchor considered close enough to enter a REST routine without extra pathing.
+		#Range: 1.5 ~ 10.0
+		humanNpcHomeRestRadius = 3.5
+		#Distance at which a routine patrol/guard/home destination counts as reached.
+		#Range: 1.0 ~ 5.0
+		humanNpcRoutinePointReach = 2.0
+		#Navigation speed for low-priority home/guard/patrol routines. Kept below emergency/combat movement by default.
+		#Range: 0.3 ~ 1.1
+		humanNpcRoutineMoveSpeed = 0.74
+
+	[living_hordes.human_nutrition]
+		#Enables the lightweight personal meal clock for human NPCs. This is food-only: it does not add personal thirst, hydration bars or starvation damage.
+		humanNpcPersonalFoodEnabled = true
+		#Approximate ticks between meals for a human NPC. Hunger pressure is behavioral only; the NPC tries carried food, camp rations and emergency sharing before returning home.
+		#Range: 1200 ~ 48000
+		humanNpcMealIntervalTicks = 9600
+		#Ticks between bounded personal-food decisions. The meal clock still advances every server tick, but inventory/squad checks use this cadence.
+		#Range: 10 ~ 400
+		humanNpcFoodDecisionIntervalTicks = 40
+		#Meal-pressure fraction at which an unfed NPC starts prioritizing a return to its already-loaded home/camp. 1.0 equals one configured meal interval.
+		#Range: 0.55 ~ 1.5
+		humanNpcFoodReturnThreshold = 0.86
+		#Meal-pressure fraction at which a hungry squad member may accept one real edible item from a nearby well-fed squadmate.
+		#Range: 0.8 ~ 1.75
+		humanNpcFoodEmergencyThreshold = 1.02
+		#Maximum loaded line-of-sight range for emergency food sharing between squadmates. Sharing consumes one real carried edible item and never creates supplies.
+		#Range: 1.5 ~ 10.0
+		humanNpcFoodShareRange = 4.5
+		#Navigation speed used when a hungry survivor returns to an already-loaded camp for food.
+		#Range: 0.35 ~ 1.25
+		humanNpcFoodMoveSpeed = 0.86
+
+	[living_hordes.human_fatigue]
+		#Enables lightweight behavioral fatigue for human NPCs. This adds no stamina HUD, direct stat penalty or fatigue damage; it only affects return/rest/guard decisions.
+		humanNpcFatigueEnabled = true
+		#Approximate awake/exertion ticks before fatigue becomes exhausted. Movement, field work and active danger add bounded extra pressure.
+		#Range: 2400 ~ 96000
+		humanNpcFatigueCycleTicks = 24000
+		#Ticks between bounded return/rest decisions. The fatigue clock itself advances continuously while the NPC is awake.
+		#Range: 10 ~ 400
+		humanNpcFatigueDecisionIntervalTicks = 60
+		#Fatigue-pressure fraction at which an off-camp survivor starts preferring its already-loaded home/camp. This never force-loads terrain.
+		#Range: 0.5 ~ 1.5
+		humanNpcFatigueReturnThreshold = 0.82
+		#Fatigue-pressure fraction at which a safe survivor at camp may begin resting. Loaded squads preserve at least one viable awake guard when possible.
+		#Range: 0.55 ~ 1.6
+		humanNpcFatigueRestThreshold = 0.88
+		#Fatigue-pressure fraction below which a resting survivor is considered recovered enough to resume duty.
+		#Range: 0.05 ~ 0.65
+		humanNpcFatigueRecoveryThreshold = 0.3
+		#Fatigue-clock ticks recovered per safe resting tick at camp. This only changes recovery time; it does not heal wounds or restore supplies.
+		#Range: 1 ~ 40
+		humanNpcFatigueRecoveryPerTick = 6
+		#Navigation speed used for fatigue-driven returns to an already-loaded camp anchor.
+		#Range: 0.35 ~ 1.25
+		humanNpcFatigueMoveSpeed = 0.82
+
+	[living_hordes.human_equipment_readiness]
+		#Enables bounded equipment-readiness decisions for human NPCs. Survivors may switch already-owned weapons, consume a real carried armor repair kit, equip a real better reserve armor piece, or return to an already-loaded camp; nothing is created for free.
+		humanNpcEquipmentReadinessEnabled = true
+		#Base ticks between equipment-readiness evaluations. Checks are staggered by entity id and do not continuously scan containers or the world.
+		#Range: 20 ~ 600
+		humanNpcEquipmentDecisionIntervalTicks = 80
+		#Remaining durability fraction below which a damaged active weapon may be replaced by a healthier already-owned backup. Non-damageable TaCZ guns are treated as intact here; their finite ammunition is evaluated separately.
+		#Range: 0.02 ~ 0.5
+		humanNpcCriticalWeaponCondition = 0.14
+		#Remaining durability fraction below which a safe survivor at camp may consume one real compatible armor repair kit. Repair caps remain the same as the player repair-kit item.
+		#Range: 0.1 ~ 0.85
+		humanNpcArmorRepairThreshold = 0.46
+		#Readiness score below which an off-camp survivor prefers returning to its already-loaded home/camp. Combat and emergency behavior still preempt this movement, and no terrain is force-loaded.
+		#Range: 0.1 ~ 0.75
+		humanNpcEquipmentReturnThreshold = 0.34
+		#Base readiness score required before optional field work such as scavenging/patrol. SCAVENGER and MEDIC roles receive a bounded lighter-equipment allowance, but nobody may depart without a usable weapon.
+		#Range: 0.2 ~ 0.9
+		humanNpcEquipmentExpeditionThreshold = 0.5
+		#Navigation speed used for equipment-readiness returns to an already-loaded camp anchor.
+		#Range: 0.35 ~ 1.25
+		humanNpcEquipmentReturnMoveSpeed = 0.84
+
+	[living_hordes.human_equipment_sharing]
+		#Enables safe loaded-squad redistribution of real surplus melee backups, reserve armor and armor repair kits while members are together at camp. Existing finite ammunition sharing remains separate; nothing is duplicated or created.
+		humanNpcEquipmentSharingEnabled = true
+		#Base ticks between one-item equipment-sharing decisions for a loaded squad. A deterministic loaded coordinator performs at most one physical transfer per cycle to avoid inventory churn.
+		#Range: 40 ~ 1200
+		humanNpcEquipmentSharingIntervalTicks = 140
+		#Maximum local handoff range when members are not already confirmed at the same loaded camp anchor. No chunk is force-loaded for equipment sharing.
+		#Range: 3.0 ~ 24.0
+		humanNpcEquipmentSharingRange = 8.0
+		#Minimum readiness score a donor must retain before it may give away surplus reserve equipment. Active/worn gear and the donor's stowed weapon are never donated by this layer.
+		#Range: 0.3 ~ 0.95
+		humanNpcEquipmentSharingDonorFloor = 0.64
+
+	[living_hordes.human_role_loadout]
+		#Enables role-aware allocation of already-owned human NPC equipment. This ranks physical TaCZ guns, comparable armor and finite role supplies for the role that benefits most; it never creates gear, ammo, durability or hidden combat bonuses.
+		humanNpcRoleLoadoutSpecializationEnabled = true
+		#Minimum role-affinity improvement required before a safe camp loadout swap or role-driven handoff. Higher values reduce equipment churn; large protection/durability losses are rejected regardless of affinity.
+		#Range: 5.0 ~ 60.0
+		humanNpcRoleLoadoutMinimumAffinityGain = 18.0
+
+	[living_hordes.human_casualty_recovery]
+		#Enables one safe loaded squadmate to attempt recovery of real item entities left near a recent squad casualty. This never changes death-drop chances, never reads a hidden corpse inventory and never creates or teleports loot.
+		humanNpcCasualtyRecoveryEnabled = true
+		#Maximum ticks a legitimate squad death location remains eligible for recovery planning. The destination is transient and is discarded if its chunk unloads.
+		#Range: 80 ~ 3600
+		humanNpcCasualtyRecoveryWindowTicks = 900
+		#Ticks the assigned recoverer may search the loaded casualty site after arriving before giving up when no eligible real drops remain.
+		#Range: 20 ~ 600
+		humanNpcCasualtyRecoverySearchTicks = 100
+		#Maximum loaded-world distance from a survivor to the casualty site for optional recovery. Combat, wounds, food/fatigue return and low readiness cancel the attempt.
+		#Range: 8.0 ~ 96.0
+		humanNpcCasualtyRecoveryMaxRange = 48.0
+		#Local radius around the recorded death position in which the assigned survivor may collect eligible non-player-owned item entities.
+		#Range: 1.5 ~ 10.0
+		humanNpcCasualtyRecoveryCollectRadius = 5.0
+		#Maximum real dropped item stacks moved into survivor reserve during one casualty recovery trip.
+		#Range: 1 ~ 12
+		humanNpcCasualtyRecoveryMaxStacks = 4
+		#Navigation speed used by the optional casualty recovery/return movement. No chunk is force-loaded.
+		#Range: 0.35 ~ 1.25
+		humanNpcCasualtyRecoveryMoveSpeed = 0.88
+
+	[living_hordes.human_allies]
+		#Reserved for a future NPC-command feature. It is hard-disabled in the current public core even if this value is edited manually; retained only for forward-compatible development saves.
+		humanAlliesEnabled = false
+		#Reserved future setting for propagating player commands to loaded squad members. Inactive in the current public core.
+		humanAllyAllowSquadCommands = true
+		#Reserved future command-selection range. Inactive in the current public core.
+		#Range: 4.0 ~ 48.0
+		humanAllyCommandRange = 16.0
+		#Maximum number of currently loaded human NPCs one player may command at once. The limit is intentionally loaded-only and never scans or force-loads distant chunks.
+		#Range: 1 ~ 32
+		humanAllyMaxLoadedFollowers = 8
+		#Distance at which a FOLLOW ally starts pathing toward its commander.
+		#Range: 2.0 ~ 20.0
+		humanAllyFollowStartDistance = 5.5
+		#Distance at which a FOLLOW/REGROUP ally stops closing on its commander.
+		#Range: 1.0 ~ 10.0
+		humanAllyFollowStopDistance = 3.0
+		#Maximum radius around a STAY/GUARD anchor in which the ally may acquire/continue a combat target. Prevents a guard from chasing threats across the map.
+		#Range: 4.0 ~ 64.0
+		humanAllyGuardRadius = 20.0
+		#Maximum persistent patrol waypoints stored on one commanded NPC.
+		#Range: 2 ~ 24
+		humanAllyMaxPatrolPoints = 8
+		#Distance from a patrol waypoint considered reached.
+		#Range: 1.0 ~ 6.0
+		humanAllyPatrolPointReach = 2.2
+		#Ticks a PATROL ally waits at each waypoint before advancing to the next point.
+		#Range: 0 ~ 400
+		humanAllyPatrolWaitTicks = 35
+		#Maximum duration of the explicit REGROUP override. During it, firing/target acquisition is suppressed while the ally returns to the commander.
+		#Range: 20 ~ 600
+		humanAllyRegroupTicks = 120
+
+	[living_hordes.human_lifecycle]
+		#Multiplier applied to normal infected exposure chances when the victim is a human NPC.
+		#Range: 0.0 ~ 4.0
+		humanNpcInfectionChanceMultiplier = 1.0
+		#Human NPC infection progression speed relative to the existing player infection timings.
+		#Range: 0.05 ~ 10.0
+		humanNpcInfectionProgressionMultiplier = 1.0
+		#If true, an infected human NPC that dies becomes a persistent former-survivor Walker. The transformed infected only receives zero-drop visual equipment copies; real loot is not duplicated.
+		humanNpcTurnIntoInfectedOnDeath = true
+		#Enables persistent bleeding injuries on human NPCs from bites, projectiles and sufficiently hard hits.
+		humanNpcBleedingEnabled = true
+		#Baseline chance for a qualifying hit to create NPC bleeding before damage/bite bonuses.
+		#Range: 0.0 ~ 1.0
+		humanNpcBleedingBaseChance = 0.22
+		#Duration of a new/renewed NPC bleeding wound.
+		#Range: 5 ~ 600
+		humanNpcBleedingSeconds = 45
+		#Ticks between server-authoritative bleeding damage pulses.
+		#Range: 20 ~ 400
+		humanNpcBleedPulseTicks = 80
+		#Health lost per bleeding pulse for each severity level (1..3).
+		#Range: 0.0 ~ 5.0
+		humanNpcBleedDamagePerSeverity = 0.3
+		#Single-hit damage required to create persistent NPC trauma. Very large hits may create level-2 trauma.
+		#Range: 1.0 ~ 40.0
+		humanNpcTraumaDamageThreshold = 5.0
+		#Duration of human NPC trauma and its movement/aim penalties.
+		#Range: 5 ~ 600
+		humanNpcTraumaSeconds = 35
+		#Enables finite-supply autonomous first aid for human NPCs. Medics may aid loaded friendly humans; other survivors may bandage themselves when combat is clear.
+		humanNpcMedicalAiEnabled = true
+		#Lets human NPCs use their own finite bandage/medkit supplies on themselves once they are not actively fighting.
+		humanNpcSelfTreatmentEnabled = true
+		#Base ticks between bounded medic scans for a loaded friendly patient. Entity ids stagger scans and the shared human-AI budget still applies.
+		#Range: 5 ~ 200
+		humanNpcMedicalScanIntervalTicks = 20
+		#Maximum loaded range in blocks at which a MEDIC considers a same-squad/same-faction/friendly human for treatment. This never loads chunks.
+		#Range: 4.0 ~ 48.0
+		humanNpcMedicAidRange = 18.0
+		#Distance at which a medic can begin treating another human. Line of sight is also required.
+		#Range: 1.4 ~ 5.0
+		humanNpcMedicTreatmentDistance = 2.35
+		#Ticks of uninterrupted treatment required before an NPC consumes a medical item and applies first aid.
+		#Range: 8 ~ 120
+		humanNpcMedicalTreatmentTicks = 32
+		#Cooldown after successful or interrupted autonomous first aid before the NPC may start another treatment.
+		#Range: 20 ~ 600
+		humanNpcMedicalCooldownTicks = 80
+		#Navigation speed multiplier used by a medic while closing the final distance to a patient.
+		#Range: 0.5 ~ 1.6
+		humanNpcMedicalMoveSpeed = 1.05
+		#Extreme NPC loot scarcity multiplier applied after each human loadout's drop policy. Runtime also hard-caps individual NPC drops at 0.5% so old configs cannot accidentally restore farmable firearms/ammo.
+		#Range: 0.0 ~ 1.0
+		humanNpcLootChanceMultiplier = 0.0025
+
+	[living_hordes.human_encounters]
+		#Enables natural loaded-only human encounters around eligible players. Spawned humans remain persistent; caps and persistent region history prevent population spam.
+		humanEncountersEnabled = true
+		#If true, natural human encounters only generate in the Overworld. QA forced encounters still work in other dimensions.
+		humanEncounterOverworldOnly = true
+		#Base ticks between encounter scheduler passes before adaptive-performance cadence scaling.
+		#Range: 40 ~ 1200
+		humanEncounterTickIntervalTicks = 200
+		#Maximum online players evaluated during one scheduler pass. Evaluation rotates fairly between players.
+		#Range: 1 ~ 16
+		humanEncounterPlayersPerPass = 2
+		#Base chance that one eligible player evaluation attempts an encounter. Local threat and performance can reduce this further.
+		#Range: 0.0 ~ 1.0
+		humanEncounterChancePerPass = 0.07
+		#Minimum successful-encounter cooldown per player. Stored on player persistent data using world game time.
+		#Range: 30 ~ 7200
+		humanEncounterPlayerCooldownSeconds = 480
+		#Random extra cooldown added after a successful encounter so multiplayer encounters do not synchronize mechanically.
+		#Range: 0 ~ 3600
+		humanEncounterPlayerCooldownJitterSeconds = 240
+		#Minimum horizontal distance from the evaluated player for natural human encounter anchors.
+		#Range: 16 ~ 96
+		humanEncounterSpawnDistanceMin = 32
+		#Maximum horizontal distance for natural encounter anchors. Only already-loaded chunks are accepted.
+		#Range: 20 ~ 128
+		humanEncounterSpawnDistanceMax = 56
+		#Maximum bounded loaded-position samples when finding a safe off-camera encounter anchor.
+		#Range: 4 ~ 64
+		humanEncounterPositionAttempts = 16
+		#Radius used for the nearby loaded-human population cap.
+		#Range: 32.0 ~ 192.0
+		humanEncounterLocalCapRadius = 96.0
+		#Maximum living human NPCs loaded near one player before natural encounters pause locally.
+		#Range: 1 ~ 64
+		humanEncounterLocalLoadedCap = 10
+		#Maximum living human NPCs loaded in one dimension before natural encounter spawning pauses there.
+		#Range: 4 ~ 256
+		humanEncounterGlobalLoadedCap = 40
+		#Persistent encounter-history region width in chunks. Regions never load chunks; they only remember how many natural encounters were generated there.
+		#Range: 4 ~ 64
+		humanEncounterRegionSizeChunks = 24
+		#Lifetime natural encounter count allowed in one encounter-history region, preventing travel loops from manufacturing infinite persistent NPCs.
+		#Range: 1 ~ 12
+		humanEncounterMaxPerRegion = 2
+		#Minimum world-time delay between natural encounters in the same encounter-history region.
+		#Range: 60 ~ 14400
+		humanEncounterRegionCooldownSeconds = 1200
+		#Natural encounter spawning is deferred when more than this many loaded infected are already near the player. Existing humans still fight normally.
+		#Range: 0 ~ 128
+		humanEncounterMaxNearbyInfected = 24
+
+	[living_hordes.human_ai_performance]
+		#Enables distance/load-aware cadence for expensive human-NPC scans/planning. Damage, lifecycle, infection, persistence and active TaCZ weapon state are never disabled by this LOD.
+		humanAiLodEnabled = true
+		#Nearest-player distance for full-fidelity custom human AI.
+		#Range: 16.0 ~ 128.0
+		humanAiFullDistance = 56.0
+		#Nearest-player distance for near LOD. Must effectively be >= full distance; runtime clamps ascending thresholds.
+		#Range: 24.0 ~ 192.0
+		humanAiNearDistance = 96.0
+		#Nearest-player distance for distant LOD. Beyond this, loaded humans use dormant cadence unless actively fighting/following.
+		#Range: 32.0 ~ 256.0
+		humanAiDistantDistance = 144.0
+		#Shared per-dimension budget for expensive human visual/faction target scans before adaptive-performance scaling.
+		#Range: 1 ~ 512
+		humanAiVisionBudgetPerTick = 32
+		#Shared per-dimension budget for cover/flank/reposition/suppression planning before adaptive-performance scaling.
+		#Range: 1 ~ 256
+		humanAiTacticalBudgetPerTick = 12
+		#Shared per-dimension budget for squad communication/formation decisions before adaptive-performance scaling.
+		#Range: 1 ~ 256
+		humanAiSquadBudgetPerTick = 20
+		#Shared per-dimension budget for custom human navigation/repath requests. Vanilla physics and already-running paths are unaffected.
+		#Range: 1 ~ 512
+		humanAiPathBudgetPerTick = 20
+
+	[living_hordes.human_social]
+		#Enables lightweight human personality, interaction focus and contextual social reactions. This is intentionally smaller than a full life-simulation system.
+		humanSocialEnabled = true
+		#Shows short localized contextual speech above the speaking human NPC. Speech uses SynchedEntityData and never writes to player chat or a HUD overlay.
+		humanSpeechEnabled = true
+		#How long a world-space human speech line remains visible after it starts.
+		#Range: 20 ~ 200
+		humanSpeechDurationTicks = 55
+		#Base per-NPC cooldown between automatic speech lines. Player interaction/order acknowledgements may use a shorter priority cooldown.
+		#Range: 20 ~ 600
+		humanSpeechCooldownTicks = 100
+		#Maximum client render distance in blocks for world-space NPC speech. Speech remains depth-tested and is hidden by walls.
+		#Range: 4.0 ~ 64.0
+		humanSpeechRenderDistance = 24.0
+		#Shared per-dimension cap on newly started NPC speech bubbles per second, preventing large squads from producing a wall of text.
+		#Range: 1 ~ 32
+		humanSpeechMaxStartsPerSecond = 8
+		#Minimum ticks between repeated right-click conversation responses from the same NPC.
+		#Range: 5 ~ 200
+		humanInteractionCooldownTicks = 30
+		#Ticks a human keeps looking toward the player after a direct interaction.
+		#Range: 20 ~ 240
+		humanConversationLookTicks = 60
+		#Loaded radius in blocks for same-faction/same-squad humans to react when another human dies. This never loads chunks.
+		#Range: 4.0 ~ 48.0
+		humanSquadDeathReactionRadius = 20.0
+		#Enables bounded combat morale for human NPCs. Health, injuries, stress, nearby allies/hostiles, losses and ammunition pressure can make survivors become shaken or rout instead of always fighting to the death.
+		humanMoraleEnabled = true
+		#Base ticks between budgeted local morale assessments. Entity ids stagger this cadence and existing HUMAN_AI tactical budgets still apply.
+		#Range: 4 ~ 80
+		humanMoraleDecisionIntervalTicks = 12
+		#Loaded radius used to count nearby allies and hostiles for morale. The assessment never loads chunks or resolves remembered hidden entities.
+		#Range: 8.0 ~ 40.0
+		humanMoraleAssessmentRange = 18.0
+		#Baseline morale score at or below which a human may rout. Temperament shifts this threshold, so cautious survivors break sooner while brave/aggressive survivors hold longer.
+		#Range: 10 ~ 60
+		humanMoraleRetreatThreshold = 30
+		#Allows a critically demoralized human to surrender only to a currently visible hostile player/human when badly hurt and locally outnumbered. Humans never surrender to infected.
+		humanMoraleSurrenderEnabled = true
+		#Baseline morale score required for contextual surrender. Temperament and nearby allies shift the effective threshold.
+		#Range: 2 ~ 40
+		humanMoraleSurrenderThreshold = 14
+
+	[living_hordes.status_hud_sync]
+		#Synchronizes only coarse player-facing ZA status to the client HUD: apocalypse level, qualitative threat, infection stage and bleeding severity. No coordinates, horde ids, exact threat values or hidden survivor-tracking data are sent.
+		threatHudSyncEnabled = true
+		#Server ticks between HUD snapshot checks. Unchanged states are suppressed until the slower heartbeat.
+		#Range: 5 ~ 200
+		threatHudSyncIntervalTicks = 20
+		#Maximum seconds between identical HUD packets, preventing stale client state after unusual packet/lifecycle transitions.
+		#Range: 2 ~ 60
+		threatHudHeartbeatSeconds = 5
+		#Normalized local-threat fraction (0..1) that changes the qualitative HUD state from CALM to UNEASY. This does not expose the raw threat value.
+		#Range: 0.0 ~ 1.0
+		threatHudUneasyThreshold = 0.2
+		#Normalized local-threat fraction (0..1) that changes the qualitative HUD state to ALERT when the player is not already visibly hunted or at a confirmed local siege.
+		#Range: 0.0 ~ 1.0
+		threatHudAlertThreshold = 0.55
+
+	[living_hordes.horde_atmosphere]
+		#Plays sparse, positional horde/siege atmosphere cues derived only from loaded infected and confirmed local siege state. No hidden coordinates are synchronized to the client.
+		hordeAtmosphereEnabled = true
+		#Ticks between per-player atmosphere evaluations. The scan is local and deliberately slower than combat AI.
+		#Range: 10 ~ 200
+		hordeAtmosphereTickIntervalTicks = 20
+		#Maximum horizontal radius for loaded infected to contribute to distant horde atmosphere.
+		#Range: 20.0 ~ 128.0
+		hordeAtmosphereRadius = 64.0
+		#Closer radius used for the stronger pressure state. A crowd outside this radius may sound distant but does not become close pressure.
+		#Range: 10.0 ~ 64.0
+		hordeAtmospherePressureRadius = 30.0
+		#Minimum loaded infected inside the atmosphere radius before a sparse distant-horde cue may play.
+		#Range: 2 ~ 80
+		hordeApproachMinimumInfected = 7
+		#Minimum loaded infected inside the closer pressure radius before the stronger pressure cue may play.
+		#Range: 3 ~ 80
+		hordePressureMinimumInfected = 10
+		#Minimum seconds between repeated non-siege atmosphere cues for one player. State transitions may play immediately.
+		#Range: 3 ~ 120
+		hordeAtmosphereCooldownSeconds = 9
+		#Minimum seconds between continuing siege-pressure cues after the one-shot siege-start cue.
+		#Range: 3 ~ 120
+		siegeAtmosphereCooldownSeconds = 6
+		#Lets a successful Screamer call provoke one distant reply from nearby loaded infected when available. This is audio feedback only; it does not spawn or retarget anything.
+		screamerAtmosphereResponseEnabled = true
+		#Maximum radius around a Screamer searched for an already-loaded infected to anchor the distant reply cue.
+		#Range: 16.0 ~ 96.0
+		screamerAtmosphereResponseRadius = 52.0
+		#Per-survivor cooldown for atmospheric call-and-response cues so several Screamers cannot create audio spam.
+		#Range: 2 ~ 60
+		screamerAtmosphereResponseCooldownSeconds = 5
+
+	[living_hordes.world_atmosphere]
+		#Enables Phase 42 presentation-only ambient ash/dust pulses derived from existing local threat and infestation state. Does not change weather, AI, spawns, damage or hidden information.
+		worldAtmosphereEnabled = true
+		#Base ticks between per-player world-atmosphere evaluations. Evaluation is staggered per player and adaptively slowed under server load.
+		#Range: 20 ~ 400
+		worldAtmosphereTickIntervalTicks = 60
+		#Multiplier for Phase 42 ambient particle counts. 0 disables only the particles while leaving the atmosphere classifier available for diagnostics/tests.
+		#Range: 0.0 ~ 2.0
+		worldAtmosphereParticleScale = 1.0
+
+	[living_hordes.discovery]
+		#Enables Phase 43 one-time contextual survival discoveries. Hints are event-driven, persist per player and never expose hidden Director math, loot tables or exact horde coordinates.
+		discoveryHintsEnabled = true
+		#Minimum seconds between Phase 43 discovery messages for one player. Multiple concepts discovered at once are queued and released gradually instead of spamming chat.
+		#Range: 3 ~ 60
+		discoveryHintCooldownSeconds = 8
+
+	[living_hordes.adaptive_performance]
+		#Lets optional custom simulation budgets react to server MSPT. Direct combat, damage, infection, persistence and confirmed block destruction are never throttled by this governor.
+		adaptivePerformanceEnabled = true
+		#Ticks between MSPT samples. Population-based LOD remains immediate; only the server-tick-time component is sampled at this cadence.
+		#Range: 10 ~ 200
+		performanceSampleIntervalTicks = 20
+		#Average server tick time that begins modest throttling of optional path/raycast/crowd/atmosphere work.
+		#Range: 10.0 ~ 49.0
+		performanceBusyTickMs = 32.0
+		#Average server tick time that applies stronger optional-work throttling. Keep this >= performanceBusyTickMs.
+		#Range: 10.0 ~ 49.5
+		performanceStressedTickMs = 40.0
+		#Average server tick time that applies the strongest optional-work throttling before the 50 ms/tick budget is exhausted. Keep this >= performanceStressedTickMs.
+		#Range: 10.0 ~ 100.0
+		performanceEmergencyTickMs = 47.0
+
+[noise]
+	noiseSystemEnabled = true
+	#Fila limitada evita tempestades de eventos.
+	#Range: 4 ~ 1024
+	maxQueuedNoises = 64
+	#Raio base de audição de um disparo do TaCZ.
+	#Range: 8.0 ~ 256.0
+	taczGunshotRadius = 96.0
+	#Intensidade base de um disparo do TaCZ.
+	#Range: 0.05 ~ 4.0
+	taczGunshotIntensity = 1.0
+	#Multiplicador do raio quando o TaCZ informa que a arma está silenciada.
+	#Range: 0.01 ~ 1.0
+	taczSuppressedRadiusMultiplier = 0.18
+	#Legacy fallback multiplier for suppressed-shot intensity when evaluated TaCZ acoustics are unavailable.
+	#Range: 0.01 ~ 1.0
+	taczSuppressedIntensityMultiplier = 0.3
+	#Use TaCZ's evaluated server-side sound_distance after attachment/script modifiers. Falls back to the legacy fixed radius if unavailable.
+	taczUseEvaluatedAcoustics = true
+	#Final tuning multiplier applied to TaCZ's evaluated sound_distance. 1.0 mirrors TaCZ's own server sound propagation distance.
+	#Range: 0.1 ~ 4.0
+	taczEvaluatedRangeMultiplier = 1.0
+	#Minimum Zombie Apocalypse hearing radius for a firearm shot after TaCZ acoustic evaluation. Prevents custom packs from creating perfectly silent firearms.
+	#Range: 1.0 ~ 64.0
+	taczEvaluatedMinRadius = 4.0
+	#Safety cap for evaluated TaCZ firearm sound distance, including gunpack scripts and attachments.
+	#Range: 16.0 ~ 512.0
+	taczEvaluatedMaxRadius = 256.0
+	#Aggregate rapid firearm shots into strategic combat signatures while preserving per-shot local infected hearing.
+	combatSignaturesEnabled = true
+	#Quiet ticks after the last shot before a combat-signature firing window is finalized.
+	#Range: 2 ~ 60
+	combatSignatureIdleFlushTicks = 12
+	#Maximum ticks of continuous gunfire kept in one strategic signature before a new segment begins.
+	#Range: 10 ~ 200
+	combatSignatureSegmentTicks = 60
+	#Shots in one firing window required to classify it as SUSTAINED instead of BURST.
+	#Range: 3 ~ 30
+	combatSignatureSustainedShots = 6
+	#Shots in one firing window required to classify it as HEAVY_CONTACT.
+	#Range: 6 ~ 100
+	combatSignatureHeavyShots = 18
+	#Cap on persistent threat/infestation/footprint weight produced by one aggregated firearm signature.
+	#Range: 1.0 ~ 32.0
+	combatSignatureMaxStrategicWeight = 10.0
+	#Enable short physical reactions for custom infected hit by TaCZ firearms. Does not modify firearm damage.
+	ballisticReactionsEnabled = true
+	#Normalized impact score required for a short firearm stagger after archetype resistance/sensitivity is applied.
+	#Range: 0.05 ~ 4.0
+	ballisticStaggerThreshold = 0.42
+	#Normalized impact score required for the stronger firearm stagger tier.
+	#Range: 0.1 ~ 6.0
+	ballisticHeavyStaggerThreshold = 0.85
+	#Impact-score bonus for a TaCZ-confirmed headshot. This affects reaction only, not damage.
+	#Range: 0.0 ~ 2.0
+	ballisticHeadshotReactionBonus = 0.25
+	#Control-loss ticks for a normal firearm stagger.
+	#Range: 1 ~ 20
+	ballisticStaggerTicks = 5
+	#Control-loss ticks for a heavy firearm stagger.
+	#Range: 2 ~ 40
+	ballisticHeavyStaggerTicks = 10
+	#Short refractory window after ballistic control ends; hits still damage/flinch but cannot immediately restagger the infected.
+	#Range: 0 ~ 20
+	ballisticRecoveryTicks = 4
+	#Safety cap for extra horizontal impulse added by ballistic reactions. Vanilla/TaCZ damage knockback remains separate.
+	#Range: 0.0 ~ 1.0
+	ballisticMaxImpulse = 0.22
+	#Runner ballistic-reaction sensitivity. Higher values make their light frame easier to stagger.
+	#Range: 0.1 ~ 3.0
+	ballisticRunnerSensitivity = 1.25
+	#Screamer ballistic-reaction sensitivity, including scream-windup interruption checks.
+	#Range: 0.1 ~ 3.0
+	ballisticScreamerSensitivity = 1.15
+	#Brute ballistic-reaction sensitivity. Low default keeps ordinary rounds from stunlocking the heavy infected.
+	#Range: 0.05 ~ 2.0
+	ballisticBruteSensitivity = 0.42
+	#Armored infected ballistic-reaction sensitivity after its normal armor damage reduction has already been applied.
+	#Range: 0.05 ~ 2.0
+	ballisticArmoredSensitivity = 0.7
+	#Enable LRTactical explosive/incendiary integration. When disabled, generic Forge explosion noise remains active.
+	lrtacticalExplosiveIntegrationEnabled = true
+	#Global multiplier for acoustic radius derived from LRTactical grenade radius/damage data.
+	#Range: 0.1 ~ 4.0
+	lrtacticalExplosionAcousticMultiplier = 1.0
+	#Minimum infected-hearing radius for an LRTactical explosive detonation.
+	#Range: 8.0 ~ 256.0
+	lrtacticalExplosionMinAcousticRadius = 48.0
+	#Safety cap for acoustic radius derived from LRTactical explosives and incendiary throwables.
+	#Range: 32.0 ~ 512.0
+	lrtacticalExplosionMaxAcousticRadius = 192.0
+	#Multiplier for persistent threat/infestation/Survivor Footprint weight created by LRTactical explosive detonations.
+	#Range: 0.0 ~ 4.0
+	lrtacticalExplosionStrategicMultiplier = 1.0
+	#Base acoustic radius for an igniting LRTactical effect-cloud throwable such as a Molotov impact.
+	#Range: 4.0 ~ 192.0
+	lrtacticalIncendiaryAcousticRadius = 42.0
+	#Persistent strategic evidence weight for an igniting LRTactical effect-cloud throwable. Duration can scale it modestly.
+	#Range: 0.0 ~ 8.0
+	lrtacticalIncendiaryStrategicWeight = 2.4
+	#Enable LRTactical blinded/deafened/smoke integration for custom infected.
+	lrtacticalSensoryWarfareEnabled = true
+	#Approximate vision-obscuring radius around an active LRTactical smoke cloud. This affects infected LOS only, not sound.
+	#Range: 1.0 ~ 16.0
+	lrtacticalSmokeVisionRadius = 4.75
+	#Ticks after a thrown LRTactical smoke grenade before its cloud starts obscuring infected vision. 40 matches LRTactical 0.4.3 release timing.
+	#Range: 0 ~ 200
+	lrtacticalSmokeActivationTicks = 40
+	#Very-close targets remain partially readable inside smoke so the cloud does not create magical point-blank invisibility.
+	#Range: 0.0 ~ 8.0
+	lrtacticalSmokeNearVisionDistance = 2.5
+	#Local infected-hearing radius for an LRTactical stun/flash detonation. Visual/deafness duration remains owned by LRTactical.
+	#Range: 4.0 ~ 192.0
+	lrtacticalFlashAcousticRadius = 52.0
+	#Persistent strategic evidence weight produced by a flashbang detonation.
+	#Range: 0.0 ~ 6.0
+	lrtacticalFlashStrategicWeight = 1.15
+	#Allow LRTactical blinded/deafened effects to interrupt a Screamer that is still winding up.
+	lrtacticalFlashInterruptScreamers = true
+	#Enable server-side LRTactical melee and Flash Shield acoustic integration. Falls back to generic melee noise if reflection fails.
+	lrtacticalMeleeIntegrationEnabled = true
+	#Base hearing radius for a successful LRTactical melee impact before damage/profile scaling.
+	#Range: 1.0 ~ 48.0
+	lrtacticalMeleeBaseAcousticRadius = 6.0
+	#Minimum hearing radius for an LRTactical melee hit.
+	#Range: 1.0 ~ 48.0
+	lrtacticalMeleeMinAcousticRadius = 7.0
+	#Safety cap for LRTactical melee and shield-impact acoustic radius.
+	#Range: 8.0 ~ 96.0
+	lrtacticalMeleeMaxAcousticRadius = 32.0
+	#How strongly actual/configured melee impact power expands hearing radius. Keeps knives quieter than heavy blunt hits without hardcoding weapon IDs.
+	#Range: 0.0 ~ 12.0
+	lrtacticalMeleeDamageRadiusScale = 3.4
+	#Persistent threat/infestation/footprint multiplier for LRTactical melee. Melee should remain far less strategic than firearms/explosives.
+	#Range: 0.0 ~ 3.0
+	lrtacticalMeleeStrategicMultiplier = 0.7
+	#Hits from the same LRTactical swing inside this window share one acoustic pulse, preventing cone attacks from multiplying noise per target.
+	#Range: 0 ~ 12
+	lrtacticalMeleeDedupTicks = 3
+	#Extra acoustic radius when the Flash Shield itself is used as a melee weapon.
+	#Range: 0.0 ~ 24.0
+	lrtacticalShieldMeleeRadiusBonus = 4.0
+	#Base hearing radius when an LRTactical Flash Shield blocks a custom infected attack.
+	#Range: 2.0 ~ 64.0
+	lrtacticalShieldBlockAcousticRadius = 16.0
+	#Persistent strategic evidence weight for one Flash Shield block against a custom infected.
+	#Range: 0.0 ~ 2.0
+	lrtacticalShieldBlockStrategicWeight = 0.28
+	#Enable LRTactical medical compatibility. LRTactical keeps ownership of healing/food/effect removal; this bridge only updates persistent wound/infection state.
+	lrtacticalMedicalIntegrationEnabled = true
+	#How long LRTactical Amoxicillin suppresses Zombie Apocalypse infection progression/symptoms. It never cures the zombie infection.
+	#Range: 0 ~ 1800
+	lrtacticalAmoxicillinSupportSeconds = 180
+	#Symptom-relief duration from LRTactical Ibuprofen. This does not slow or cure infection progression.
+	#Range: 0 ~ 900
+	lrtacticalIbuprofenReliefSeconds = 120
+	#Short symptom-relief duration from LRTactical Golden Star Balm. This does not slow or cure infection progression.
+	#Range: 0 ~ 600
+	lrtacticalGoldenStarReliefSeconds = 60
+	#Bleeding-severity reduction from the LRTactical AI-2 Medkit. Severity is 0..3; default 3 can stop any current bleed.
+	#Range: 0 ~ 3
+	lrtacticalAi2BleedReduction = 3
+	#Bleeding-severity reduction from the LRTactical CAR First Aid Kit.
+	#Range: 0 ~ 3
+	lrtacticalCarfakBleedReduction = 2
+	#Bleeding-severity reduction from the LRTactical CMS Surgical Kit.
+	#Range: 0 ~ 3
+	lrtacticalCmsBleedReduction = 2
+	#Bleeding-severity reduction from the LRTactical Surv12 Field Surgical Kit.
+	#Range: 0 ~ 3
+	lrtacticalSurv12BleedReduction = 3
+	#Additional time before the next Zombie Apocalypse bleeding-damage pulse after an LRTactical Blood Pack. It restores volume but does not close the wound.
+	#Range: 0 ~ 180
+	lrtacticalBloodPackBleedDelaySeconds = 20
+	#Enable datapack combat overrides under data/<namespace>/zombieapocalypse/combat_overrides. Overrides only tune integration semantics; they never replace external-mod damage or healing.
+	packmakerOverridesEnabled = true
+	#Log rejected/invalid packmaker combat override files during datapack reload.
+	packmakerLogInvalidOverrides = true
+	#Safety cap for acoustic/strategic/reaction multipliers supplied by datapack combat overrides.
+	#Range: 1.0 ~ 10.0
+	packmakerOverrideMaxMultiplier = 4.0
+	#Safety cap for datapack-provided medical support/relief/blood-support durations.
+	#Range: 0 ~ 21600
+	packmakerMedicalMaxSeconds = 3600
+	#Registra NoiseEvents processados no console.
+	logNoiseDebug = false
+	#Por quanto tempo uma sequência de ruídos deixa um ponto de interesse auditivo.
+	#Range: 2 ~ 180
+	noiseHotspotMemorySeconds = 28
+	#Máximo de hotspots auditivos mantidos por dimensão.
+	#Range: 1 ~ 32
+	maxNoiseHotspots = 8
+	#Ruídos dentro desta distância alimentam o mesmo hotspot.
+	#Range: 2 ~ 48
+	hotspotMergeDistance = 12
+	#Correr gera ruído leve que infectados próximos podem investigar.
+	movementNoiseEnabled = true
+	#Intervalo entre pulsos de ruído de corrida.
+	#Range: 4 ~ 100
+	sprintNoiseCooldownTicks = 16
+	#Raio base do ruído de sprint do jogador.
+	#Range: 2.0 ~ 48.0
+	sprintNoiseRadius = 20.0
+	#Intensidade do ruído de sprint; propositalmente muito menor que tiro.
+	#Range: 0.01 ~ 1.0
+	sprintNoiseIntensity = 0.55
+	#Intervalo entre pulsos de passos normais.
+	#Range: 6 ~ 120
+	walkNoiseCooldownTicks = 24
+	#Raio de passos normais. Agachar continua silencioso.
+	#Range: 1.0 ~ 32.0
+	walkNoiseRadius = 8.0
+	#Intensidade de passos normais; deve permanecer bem abaixo de corrida e tiros.
+	#Range: 0.01 ~ 1.0
+	walkNoiseIntensity = 0.22
+	#Pular gera um pulso curto de ruído.
+	jumpNoiseEnabled = true
+	#Raio base do ruído de pulo.
+	#Range: 2.0 ~ 48.0
+	jumpNoiseRadius = 12.0
+	#Intensidade do ruído de pulo.
+	#Range: 0.01 ~ 1.0
+	jumpNoiseIntensity = 0.34
+	#Quebrar e colocar blocos gera ruído.
+	blockNoiseEnabled = true
+	#Multiplicador global do ruído calculado ao quebrar blocos.
+	#Range: 0.0 ~ 4.0
+	blockBreakNoiseMultiplier = 1.0
+	#Raio base ao colocar um bloco.
+	#Range: 1.0 ~ 48.0
+	blockPlaceNoiseRadius = 10.0
+	#Intensidade base ao colocar um bloco.
+	#Range: 0.01 ~ 1.0
+	blockPlaceNoiseIntensity = 0.28
+	#Espalhamento máximo dos pontos de chegada ao redor de uma fonte sonora, evitando fila indiana.
+	#Range: 0 ~ 20
+	noiseArrivalSpreadRadius = 7
+	#Quanto um novo ruído precisa ser mais atraente para substituir a investigação atual. 1.10 = 10% mais forte.
+	#Range: 1.0 ~ 2.0
+	noiseRetargetHysteresis = 1.1
+	#Máximo de eventos novos processados por passagem do sistema de ruído.
+	#Range: 1 ~ 16
+	noiseProcessBudget = 4
+	#Agrupa passos, rajadas e eventos equivalentes muito próximos antes de procurar infectados, reduzindo scans repetidos.
+	noiseCoalescingEnabled = true
+	#Máximo de hotspots acústicos persistentes avaliados por passagem. Em população muito alta o sistema reduz automaticamente em um.
+	#Range: 0 ~ 6
+	noiseHotspotBudgetPerPass = 2
+	#Ativa perfis sonoros por arquétipo e redução de spam de áudio em multidões.
+	infectedSoundPolishEnabled = true
+	#Quantidade próxima a partir da qual idles individuais são agrupados em uma cama sonora de horda.
+	#Range: 3 ~ 80
+	infectedAmbientCrowdThreshold = 10
+	#Cooldown mínimo entre sons ambientes individuais do mesmo setor quando há uma multidão.
+	#Range: 20 ~ 400
+	infectedAmbientCrowdCooldownTicks = 70
+	#Reduz volume/pitch de idles quando há blocos sólidos entre o infectado e o jogador mais próximo.
+	infectedSoundOcclusionEnabled = true
+	#Multiplicador de volume aproximado para sons ambientes ocluídos.
+	#Range: 0.1 ~ 1.0
+	infectedSoundOccludedVolumeMultiplier = 0.48
+	#Raio usado para agrupar muitos infectados em uma única cama sonora ambiente.
+	#Range: 4.0 ~ 48.0
+	hordeSoundClusterRadius = 16.0
+	#Intervalo mínimo por setor entre camas sonoras de horda.
+	#Range: 20 ~ 600
+	hordeSoundClusterCooldownTicks = 90
+
+	[noise.optional_tacz_ecosystem]
+		#Enable optional Turret TaCZ compatibility when mod id 'turrettacz' is present. No Turret TaCZ class is linked when the addon is absent.
+		turretTaczIntegrationEnabled = true
+		#Capture Turret TaCZ shots that bypass TaCZ GunFireEvent and feed them through Zombie Apocalypse firearm acoustics/combat signatures.
+		turretTaczGunfireIntegrationEnabled = true
+		#Allow a custom infected directly hit by a Turret TaCZ turret to retaliate when it can actually see the turret. Gunfire noise remains sufficient for investigation through cover.
+		turretTaczRetaliationEnabled = true
+		#Maximum direct-retaliation range after an infected is hit by a Turret TaCZ turret. This does not limit acoustic investigation range.
+		#Range: 4.0 ~ 160.0
+		turretTaczRetaliationMaxRange = 56.0
+		#Safety cap for Turret TaCZ shot-sequence jumps observed in one entity tick. Prevents a malformed/large sequence jump from emitting an acoustic storm.
+		#Range: 1 ~ 16
+		turretTaczMaxCatchupShotsPerTick = 4
+		#Enable optional TaCZ: Additions compatibility. Its server-synced muzzle-flash enable/blacklist state is respected reflectively.
+		taczAdditionsIntegrationEnabled = true
+		#Enable optional TaCZ x Guns Lights Addon compatibility. Because that addon's visual config is client-side, Zombie Apocalypse uses this server-authoritative switch for infected perception.
+		taczGunsLightsIntegrationEnabled = true
+		#Allow installed TaCZ lighting addons to create a short LIGHT investigation pulse for infected. This never grants a live target UUID or line-of-sight through walls.
+		taczAddonMuzzleFlashAwarenessEnabled = true
+		#Base visual-awareness radius for an unsuppressed muzzle flash supplied by an optional TaCZ lighting addon.
+		#Range: 4.0 ~ 80.0
+		taczAddonMuzzleFlashRadius = 28.0
+		#Visual-radius multiplier for a suppressed muzzle flash. TaCZ: Additions uses a substantially dimmer suppressed flash; this keeps AI perception consistent with that intent.
+		#Range: 0.05 ~ 1.0
+		taczAddonSuppressedFlashRadiusMultiplier = 0.42
+		#How long an addon muzzle flash remains available as a transient visual investigation clue. Short persistence prevents staggered AI scans from missing a one-tick flash.
+		#Range: 1 ~ 60
+		taczAddonMuzzleFlashMemoryTicks = 12
+		#Enable optional TaCZ: Magazines acoustic compatibility by observing its server-side magloading/magunloading SoundEvents. The addon retains full ownership of magazine state.
+		taczMagazinesIntegrationEnabled = true
+		#Nearby infected-hearing radius for TaCZ: Magazines physical load/unload sounds.
+		#Range: 2.0 ~ 32.0
+		taczMagazineNoiseRadius = 9.0
+		#Acoustic intensity for TaCZ: Magazines load/unload actions. This is intentionally far quieter than firearm discharge.
+		#Range: 0.05 ~ 1.5
+		taczMagazineNoiseIntensity = 0.38
+		#Enable optional TaCZ Tweaks compatibility diagnostics. Core firearm damage/acoustics continue to use TaCZ post-modifier events/cache rather than linking to Tweaks internals.
+		taczTweaksIntegrationEnabled = true
+		#Warn when TaCZ Tweaks reloadDiscardsMagazine is enabled while TaCZ: Magazines is installed. Zombie Apocalypse never changes either addon's setting automatically.
+		taczTweaksWarnMagazineConflict = true
+
+	[noise.optional_overhauls]
+		#Enable optional Explosion Overhaul compatibility when mod id 'explosionoverhaul' is present. Zombie Apocalypse reads the overhauled explosion power reflectively and scales infected-hearing pressure without linking to the addon when absent.
+		explosionOverhaulIntegrationEnabled = true
+		#Enable optional Gunfire Overhaul compatibility when mod id 'gunfireoverhaul' is present. Native TaCZ shots remain owned by Gunfire Overhaul; Zombie Apocalypse only forwards TaCZ shots from compatible NPC/device paths that bypass TaCZ GunFireEvent.
+		gunfireOverhaulIntegrationEnabled = true
+		#Enable optional TaCZ Voxel Gore rendering compatibility when mod id 'taczgore' is present. The addon keeps ownership of wound data/effects; Zombie Apocalypse only lets its custom entity renderers resolve the addon's damaged textures.
+		taczVoxelGoreIntegrationEnabled = true
+
+[local_threat]
+	#Ruídos e combate deixam uma região temporariamente mais perigosa.
+	localThreatEnabled = true
+	#Teto de ameaça usado para normalizar pressão do diretor.
+	#Range: 1.0 ~ 1000.0
+	maxLocalThreat = 100.0
+	#Quantidade de ameaça que cada chunk perde por minuto.
+	#Range: 0.1 ~ 100.0
+	threatDecayPerMinute = 7.5
+	#Bônus máximo multiplicativo na chance de spawn quando a ameaça local está cheia. 0.8 = +80%.
+	#Range: 0.0 ~ 5.0
+	threatSpawnChanceBonus = 0.8
+	#Bônus máximo de infectados em grupos normais quando a ameaça local está cheia.
+	#Range: 0 ~ 32
+	threatGroupSizeBonus = 4
+	#Ameaça curta gerada pela luta ao matar um infectado; a limpeza territorial é calculada separadamente.
+	#Range: 0.0 ~ 25.0
+	threatPerInfectedKill = 0.55
+	#Mantém memória persistente de regiões limpas: muitas mortes reduzem spawns por um tempo, mas ruído/presença fazem a pressão voltar.
+	territoryPersistenceEnabled = true
+	#Calmaria territorial adicionada por infectado morto pelo jogador.
+	#Range: 0.0 ~ 50.0
+	territoryCalmPerKill = 5.0
+	#Teto da memória de região limpa por chunk.
+	#Range: 1.0 ~ 1000.0
+	territoryCalmMax = 100.0
+	#Quanto da calmaria desaparece por minuto; desaparecer significa a infestação retornar naturalmente.
+	#Range: 0.05 ~ 100.0
+	territoryCalmDecayPerMinute = 2.5
+	#Quanto ruído forte corrói a calmaria de uma região já limpa.
+	#Range: 0.0 ~ 5.0
+	territoryNoiseErosionMultiplier = 0.7
+	#Redução máxima da pressão de spawn quando a calmaria territorial está cheia.
+	#Range: 0.0 ~ 0.95
+	territorySpawnSuppression = 0.72
+	#Ameaça adicionada por minuto quando sobreviventes permanecem na mesma região, escalando levemente com os dias.
+	#Range: 0.0 ~ 20.0
+	territoryPresenceThreatPerMinute = 0.7
+	#Mostra feedback discreto quando a atividade local está atraindo pressão significativa.
+	localThreatFeedbackEnabled = true
+	#Ameaça mínima para exibir o aviso de região perigosa.
+	#Range: 0.0 ~ 1000.0
+	localThreatFeedbackThreshold = 55.0
+	#Intervalo mínimo entre lembretes da mesma faixa de ameaça. Escaladas para uma faixa mais perigosa podem avisar imediatamente.
+	#Range: 10 ~ 300
+	localThreatFeedbackIntervalSeconds = 60
+
+[infection]
+	enableInfection = true
+	#Chance por ataque confirmado de infectado.
+	#Range: 0.0 ~ 1.0
+	infectionChance = 0.07
+	#Tempo base entre estágios.
+	#Range: 30 ~ 86400
+	infectionProgressionSeconds = 900
+	#Multiplicador da velocidade da infecção.
+	#Range: 0.05 ~ 20.0
+	infectionProgressionSpeed = 1.0
+	#Tempo no STAGE_3 antes da infecção se tornar fatal.
+	#Range: 10 ~ 86400
+	infectionTerminalSeconds = 600
+	#Se true, STAGE_3 termina em morte.
+	infectionIsFatal = true
+	#Se true, morte terminal cria um infectado persistente no local.
+	turnIntoInfectedOnDeath = true
+	#Mostra efeito Infecção no HUD/inventário.
+	showInfectionStatusEffect = true
+	#Mostra cada rolagem natural de infecção no action bar.
+	infectionDebugFeedback = false
+	#Duração base do STAGE_1 antes de avançar.
+	#Range: 30 ~ 86400
+	stage1DurationSeconds = 960
+	#Duração base do STAGE_2 antes de avançar.
+	#Range: 30 ~ 86400
+	stage2DurationSeconds = 780
+	#Multiplicador de infecção para arranhões.
+	#Range: 0.0 ~ 8.0
+	scratchInfectionMultiplier = 0.55
+	#Multiplicador de infecção para mordidas confirmadas.
+	#Range: 0.0 ~ 12.0
+	biteInfectionMultiplier = 2.75
+	#Multiplicador de infecção para mordidas profundas.
+	#Range: 0.0 ~ 16.0
+	deepBiteInfectionMultiplier = 4.25
+	#Segundos de progresso inicial concedidos a uma mordida profunda.
+	#Range: 0 ~ 3600
+	deepBiteHeadStartSeconds = 120
+	#Intervalo mínimo entre crises/sintomas periódicos.
+	#Range: 5 ~ 600
+	symptomPulseMinSeconds = 35
+	#Intervalo máximo entre crises/sintomas periódicos.
+	#Range: 5 ~ 1200
+	symptomPulseMaxSeconds = 70
+	#Dano leve causado por algumas crises no estágio terminal.
+	#Range: 0.0 ~ 10.0
+	stageThreeSymptomDamage = 0.5
+	#Vida do Ex-Survivor criado após morte terminal.
+	#Range: 1.0 ~ 200.0
+	formerSurvivorHealth = 34.0
+	#Dano de ataque do Ex-Survivor.
+	#Range: 0.0 ~ 50.0
+	formerSurvivorDamage = 5.5
+	#Velocidade de movimento do Ex-Survivor.
+	#Range: 0.05 ~ 1.0
+	formerSurvivorSpeed = 0.215
+
+[wounds]
+	#Master switch for the injury and medicine system. Disable this to keep infection and the rest of ZA active while removing bleeding, trauma, wound penalties and medical treatment mechanics from gameplay.
+	injuryMedicineSystemEnabled = true
+	#Permite sangramento causado por ataques de infectados.
+	enableBleeding = true
+	#Chance base de um golpe iniciar sangramento.
+	#Range: 0.0 ~ 1.0
+	bleedingChance = 0.18
+	#Intervalo entre pulsos de dano de sangramento.
+	#Range: 1 ~ 120
+	bleedingDamageIntervalSeconds = 5
+	#Dano por pulso multiplicado pela severidade 1-3.
+	#Range: 0.05 ~ 5.0
+	bleedingDamagePerSeverity = 0.25
+	#Permite sangramentos diminuírem lentamente sem item médico.
+	naturalClottingEnabled = true
+	#Tempo base para o sangramento perder um nível naturalmente.
+	#Range: 30 ~ 3600
+	clottingSecondsPerSeverity = 180
+	#Quantos níveis de sangramento uma bandagem remove.
+	#Range: 1 ~ 3
+	bandageSeverityReduction = 2
+	#Tempo em que o antisséptico reduz novas infecções.
+	#Range: 30 ~ 7200
+	antisepticDurationSeconds = 600
+	#Multiplicador da chance de infecção sob antisséptico.
+	#Range: 0.0 ~ 1.0
+	antisepticInfectionChanceMultiplier = 0.5
+	#Atraso imediato aplicado ao progresso da infecção.
+	#Range: 0 ~ 3600
+	antisepticDelaySeconds = 180
+	#Duração do efeito dos antibióticos.
+	#Range: 30 ~ 7200
+	antibioticsDurationSeconds = 480
+	#Multiplicador da velocidade da infecção com antibióticos.
+	#Range: 0.05 ~ 1.0
+	antibioticsProgressionMultiplier = 0.55
+	#Vida restaurada pelo medkit.
+	#Range: 0.0 ~ 40.0
+	medkitHealAmount = 10.0
+	#Atraso curto na infecção ao usar medkit.
+	#Range: 0 ~ 3600
+	medkitInfectionDelaySeconds = 120
+	#Chance base de um golpe de infectado ser classificado como mordida.
+	#Range: 0.0 ~ 1.0
+	biteChance = 0.18
+	#Chance de uma mordida virar mordida profunda; dano alto aumenta esta chance.
+	#Range: 0.0 ~ 1.0
+	deepBiteChance = 0.14
+	#Mostra feedback claro quando o jogador sofre mordida/arranhão relevante.
+	biteFeedbackEnabled = true
+	#Imunidade curta após cura precoce/antiviral bem-sucedido.
+	#Range: 0 ~ 3600
+	temporaryImmunitySeconds = 90
+	#Janela após o início da infecção em que antisséptico pode curar STAGE_1.
+	#Range: 0 ~ 3600
+	antisepticEarlyTreatmentWindowSeconds = 120
+	#Chance do antisséptico eliminar STAGE_1 quando usado muito cedo.
+	#Range: 0.0 ~ 1.0
+	antisepticEarlyCureChance = 0.25
+	#Chance do antiviral regredir STAGE_1.
+	#Range: 0.0 ~ 1.0
+	antiviralSuccessStageOne = 0.9
+	#Chance do antiviral regredir STAGE_2.
+	#Range: 0.0 ~ 1.0
+	antiviralSuccessStageTwo = 0.65
+	#Chance do antiviral regredir STAGE_3.
+	#Range: 0.0 ~ 1.0
+	antiviralSuccessStageThree = 0.35
+	#Mesmo falhando, o antiviral atrasa um pouco a progressão.
+	#Range: 0 ~ 3600
+	antiviralFailureDelaySeconds = 90
+	#Armadura reduz a chance de mordidas e sangramento sem anular o dano normal.
+	armorWoundProtectionEnabled = true
+	#Proteção contra mordida por ponto de armadura (20 pontos com 0.025 = 50%).
+	#Range: 0.0 ~ 0.1
+	armorBiteProtectionPerPoint = 0.025
+	#Proteção contra sangramento por ponto de armadura.
+	#Range: 0.0 ~ 0.1
+	armorBleedProtectionPerPoint = 0.02
+	#Teto da redução de chance de ferimentos fornecida pela armadura.
+	#Range: 0.0 ~ 0.95
+	armorWoundProtectionCap = 0.6
+	#Multiplicador do dano de sangramento enquanto o jogador está correndo com severidade 2+.
+	#Range: 1.0 ~ 3.0
+	bleedingSprintDamageMultiplier = 1.2
+	#Ativa o sistema de trauma: lacerações, feridas profundas, fraturas e choque.
+	enableTrauma = true
+	#Chance base de um golpe relevante causar laceração. Dano, mordida, repetição rápida e tipo de infectado modificam esta chance.
+	#Range: 0.0 ~ 1.0
+	lacerationChance = 0.14
+	#Chance base de uma mordida/impacto severo causar ferida profunda.
+	#Range: 0.0 ~ 1.0
+	deepWoundChance = 0.07
+	#Chance base de impactos pesados causarem fratura. Brutes, explosões e quedas graves aumentam esta chance.
+	#Range: 0.0 ~ 1.0
+	fractureChance = 0.06
+	#Chance base de dano alto ou trauma múltiplo causar choque temporário.
+	#Range: 0.0 ~ 1.0
+	shockChance = 0.09
+	#Redução de chance de trauma por ponto de armadura antes do teto global de proteção de ferimentos.
+	#Range: 0.0 ~ 0.1
+	traumaArmorProtectionPerPoint = 0.016
+	#Tempo base por nível para uma laceração melhorar naturalmente.
+	#Range: 20 ~ 7200
+	lacerationRecoverySeconds = 240
+	#Tempo base por nível para uma ferida profunda estabilizar naturalmente.
+	#Range: 30 ~ 14400
+	deepWoundRecoverySeconds = 600
+	#Tempo base por nível para uma fratura melhorar sem tala.
+	#Range: 60 ~ 28800
+	fractureRecoverySeconds = 1200
+	#Tempo base por nível para choque diminuir naturalmente.
+	#Range: 10 ~ 3600
+	shockRecoverySeconds = 90
+	#Multiplicador aplicado ao tempo restante de recuperação da fratura ao usar uma tala. Menor = recuperação mais rápida.
+	#Range: 0.1 ~ 1.0
+	splintRecoveryMultiplier = 0.45
+	#Quantos níveis efetivos de penalidade de fratura uma tala remove enquanto permanece aplicada.
+	#Range: 0 ~ 3
+	splintPenaltyReduction = 1
+	#Duração do alívio de dor dos analgésicos. Eles reduzem penalidades, mas não curam o trauma.
+	#Range: 10 ~ 3600
+	painkillerDurationSeconds = 150
+	#Quantos níveis efetivos de fratura/choque os analgésicos suprimem temporariamente.
+	#Range: 0 ~ 3
+	painkillerPenaltyReduction = 1
+	#Severidade efetiva de fratura a partir da qual sprint é bloqueado. 0 desativa esse bloqueio.
+	#Range: 0 ~ 3
+	fractureSprintBlockSeverity = 2
+	#Redução proporcional do impulso vertical por nível efetivo de fratura. 0.18 = -18% por nível.
+	#Range: 0.0 ~ 0.3
+	fractureJumpPenaltyPerSeverity = 0.18
+

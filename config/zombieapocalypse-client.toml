@@ -1,0 +1,33 @@
+
+[status_hud]
+	#Master toggle for the compact Zombie Apocalypse status HUD.
+	enabled = true
+	#Show the current apocalypse/progression level.
+	showApocalypse = true
+	#Show the qualitative local threat state without exposing hidden numeric threat data.
+	showThreat = true
+	#Show infection stage when the player is infected.
+	showInfection = true
+	#Show bleeding severity when the injury/medicine system is enabled and the player is bleeding.
+	showBleeding = true
+	#Draw a translucent backdrop behind the status lines.
+	background = true
+	#Draw the normal Minecraft text shadow behind HUD labels.
+	textShadow = true
+	#Use status colors. Disable for a neutral monochrome HUD that never relies on color.
+	statusColors = true
+	#Increase backdrop opacity and use brighter status colors for readability.
+	highContrast = false
+	#Corner used to anchor the HUD. Offsets become inward margins from this corner.
+	#Allowed Values: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+	anchor = "TOP_LEFT"
+	#Scale of the status HUD independent of Minecraft GUI scale.
+	#Range: 0.75 ~ 1.5
+	scale = 1.0
+	#Horizontal inward margin from the selected HUD anchor.
+	#Range: 0 ~ 500
+	offsetX = 6
+	#Vertical inward margin from the selected HUD anchor.
+	#Range: 0 ~ 500
+	offsetY = 6
+

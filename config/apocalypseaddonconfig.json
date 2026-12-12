@@ -1,0 +1,15 @@
+{
+  "ZombiesDontBurnInDaylight": true,
+  "ZombieDropsGunpowder": true,
+  "ZombieDropsGunpowderChance": 0.3,
+  "ZombieDropsBones": true,
+  "ZombieDropsBonesChance": 0.5,
+  "ZombieDropsString": true,
+  "ZombieDropsStringChance": 0.34,
+  "ZombieDropsSpiderEye": true,
+  "ZombieDropsSpiderEyeChance": 0.2,
+  "ZombieDropsPhantomMembrane": true,
+  "ZombieDropsPhantomMembraneChance": 0.1,
+  "ZombieDropsEnderPearl": true,
+  "ZombieDropsEnderPearlChance": 0.05
+}
